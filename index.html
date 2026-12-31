@@ -38,6 +38,9 @@
     </div>
   </div>
 
+  <!-- Minimal Scroll-Scrubbed Word Bridge Carrier (Desktop) -->
+  <div class="bridge-word" id="bridgeWord" aria-hidden="true"></div>
+
   <!-- Minimal Chapter Indicator (Desktop) -->
   <div class="chapter-hud" id="chapterHud" aria-hidden="true">
     <span id="chapterNum">00</span>
@@ -198,8 +201,8 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono-tag">01 / About</span>
-          <h2 class="section-title">A bit about <em>me</em>.</h2>
+          <span class="section-index mono-tag" data-bridge="about">01 / About</span>
+          <h2 class="section-title">A bit about <em data-bridge-target="about">me</em>.</h2>
         </div>
 
         <div class="bento-grid">
@@ -394,8 +397,8 @@
       <div class="container">
         <div class="section-head split-head reveal">
           <div>
-            <span class="section-index mono-tag">02 / Projects</span>
-            <h2 class="section-title">Pinned <em>repos</em>.</h2>
+            <span class="section-index mono-tag" data-bridge="projects">02 / Projects</span>
+            <h2 class="section-title">Pinned <em data-bridge-target="projects">repos</em>.</h2>
           </div>
           <p class="section-sub">
             The six projects pinned on my GitHub profile right now.
@@ -411,8 +414,8 @@
       <div class="container">
         <div class="section-head split-head reveal">
           <div>
-            <span class="section-index mono-tag">03 / Archive</span>
-            <h2 class="section-title">Everything <em>else</em>.</h2>
+            <span class="section-index mono-tag" data-bridge="archive">03 / Archive</span>
+            <h2 class="section-title">Everything <em data-bridge-target="archive">else</em>.</h2>
           </div>
           <p class="section-sub">
             All my public non-fork repos. Search or filter by language.
@@ -466,9 +469,9 @@
     <section class="section section-contact" id="contact">
       <div class="container">
         <div class="contact-hero reveal">
-          <span class="section-index mono-tag">04 / Contact</span>
+          <span class="section-index mono-tag" data-bridge="contact">04 / Contact</span>
           <h2 class="contact-big">
-            Say <em>hi</em>.
+            Say <em data-bridge-target="contact">hi</em>.
           </h2>
           <p class="contact-sub">
             Got a project idea, a bug to talk about, or just want to play chess? Email me or use the form below.

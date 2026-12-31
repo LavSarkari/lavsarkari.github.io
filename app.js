@@ -270,6 +270,9 @@
       }
       navLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === current));
 
+      // Scroll-scrubbed word bridge: italic word detaches and flies down into each next section's slot
+      updateWordBridge(scrollTop);
+
       if (chapterHud) {
         const show = scrollTop > window.innerHeight * 0.45 && current && chapterLabels[current];
         chapterHud.classList.toggle('show', Boolean(show));
@@ -291,6 +294,83 @@
       }
     }, { passive: true });
     onScroll();
+  }
+
+  // ---------- Scroll-Scrubbed Word Bridge Engine ----------
+  const bridgeWords = [
+    { fromSel: '#hero .hero-serif-row em', toSel: '[data-bridge-target="about"]', label: 'Security tools' },
+    { fromSel: '[data-bridge-target="about"]', toSel: '[data-bridge-target="projects"]', label: 'me' },
+    { fromSel: '[data-bridge-target="projects"]', toSel: '[data-bridge-target="archive"]', label: 'repos' },
+    { fromSel: '[data-bridge-target="archive"]', toSel: '[data-bridge-target="contact"]', label: 'else' }
+  ];
+
+  function updateWordBridge() {
+    const carrier = $('#bridgeWord');
+    if (!carrier || prefersReduced || window.innerWidth <= 760) {
+      if (carrier) carrier.style.opacity = '0';
+      return;
+    }
+
+    const vh = window.innerHeight;
+    let activeFlight = null;
+
+    // Reset waiting state first
+    $$('[data-bridge-target]').forEach((el) => el.classList.remove('bridge-waiting'));
+
+    for (let i = 0; i < bridgeWords.length; i++) {
+      const b = bridgeWords[i];
+      const toEl = $(b.toSel);
+      const fromEl = $(b.fromSel);
+      if (!toEl || !fromEl) continue;
+
+      const toRect = toEl.getBoundingClientRect();
+      const fromRect = fromEl.getBoundingClientRect();
+
+      // Target slot is below the fold/waiting -> dim it until docked
+      if (toRect.top > vh * 0.62) {
+        toEl.classList.add('bridge-waiting');
+      }
+
+      // Flight window: from when `fromEl` nears top-middle to when `toEl` settles at ~62% viewport
+      const startY = vh * 0.55;
+      const endY = vh * 0.62;
+
+      if (fromRect.top < startY && toRect.top > endY) {
+        const span = Math.max(120, (toRect.top - fromRect.top));
+        const raw = (startY - fromRect.top) / span;
+        const t = Math.max(0, Math.min(1, raw));
+        // Smooth cubic ease-in-out
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        // Interpolate cleanly between source and target viewport positions
+        const x = fromRect.left + (toRect.left - fromRect.left) * e;
+        const y = Math.max(88, Math.min(vh - 96, fromRect.top + (toRect.top - fromRect.top) * e));
+        const fromSize = parseFloat(getComputedStyle(fromEl).fontSize) || 52;
+        const toSize = parseFloat(getComputedStyle(toEl).fontSize) || 44;
+        const scale = (fromSize + (toSize - fromSize) * e) / toSize;
+
+        activeFlight = {
+          text: toEl.textContent.trim(),
+          fontSize: toSize,
+          x,
+          y,
+          scale,
+          opacity: t < 0.08 ? t / 0.08 : (t > 0.92 ? (1 - t) / 0.08 : 0.92),
+          toEl
+        };
+        break;
+      }
+    }
+
+    if (activeFlight) {
+      activeFlight.toEl.classList.add('bridge-waiting');
+      carrier.textContent = activeFlight.text;
+      carrier.style.fontSize = `${activeFlight.fontSize}px`;
+      carrier.style.transform = `translate3d(${activeFlight.x.toFixed(1)}px, ${activeFlight.y.toFixed(1)}px, 0) scale(${activeFlight.scale.toFixed(3)})`;
+      carrier.style.opacity = activeFlight.opacity.toFixed(3);
+    } else {
+      carrier.style.opacity = '0';
+    }
   }
 
   // ---------- Animated Count-Up Stats ----------
