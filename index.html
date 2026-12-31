@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lav Sarkari</title>
+  <meta name="description" content="Lav Sarkari. I write code, break web apps ethically, and build security tools in Python and TypeScript." />
+  <meta name="keywords" content="Lav Sarkari, LavSarkari, cybersecurity, ethical hacking, CTF, bug bounty, automation, AstraRecon, PhishTrap, Python, TypeScript" />
+  <meta name="author" content="Lav Sarkari" />
+  <meta name="theme-color" content="#060608" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lav Sarkari" />
+  <meta property="og:description" content="Security tools, scripts, and web apps built by Lav Sarkari." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/69592007?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mrsarkarii" />
+
+  <!-- Dynamic Inline SVG Favicon -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M20 18v28h24' stroke='%23ededed' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Clean Sans + Editorial Serif Accent + Crisp Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Film Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Subtle Film-Gate Opening Curtain -->
+  <div class="cinema-curtain" aria-hidden="true"></div>
+
+  <!-- Minimal Chapter Indicator (Desktop) -->
+  <div class="chapter-hud" id="chapterHud" aria-hidden="true">
+    <span id="chapterNum">00</span>
+    <span class="muted">/ 04</span>
+    <span id="chapterName">INTRO</span>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Preloader Boot Veil -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="mono-tag">LAVSARKARI.SYS</span>
+        <span class="mono-tag" id="preloaderStatus">INITIALIZING...</span>
+      </div>
+      <div class="preloader-center">
+        <span class="preloader-count" id="preloaderCount">00</span>
+        <span class="preloader-pct">%</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Full-Width Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <div class="nav-left-slot">
+        <span class="nav-clock mono-tag" id="navClock">
+          <span>INDIA · IST</span>
+          <span class="sep">·</span>
+          <span id="liveClock">--:--:--</span>
+        </span>
+        <a href="#hero" class="nav-brand">Lav Sarkari</a>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-section="about"><span class="nav-num">01</span> About</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects"><span class="nav-num">02</span> Work</a></li>
+        <li><a href="#archive" class="nav-link" data-section="archive"><span class="nav-num">03</span> Repos</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact"><span class="nav-num">04</span> Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-term-btn" id="openTerminalBtn" type="button" title="Open Interactive Terminal (~)">
+          <span class="term-glyph">&gt;_</span>
+          <span class="term-text">Terminal</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <p class="mono-tag mobile-drawer-label">NAVIGATION</p>
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link"><span>01</span> About</a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span>02</span> Selected Work</a></li>
+        <li><a href="#archive" class="mobile-nav-link"><span>03</span> All Repositories</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>04</span> Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-foot">
+        <button class="btn btn-primary w-full" id="mobileTerminalBtn" type="button">&gt;_ Launch Terminal</button>
+        <div class="mobile-socials">
+          <a href="https://github.com/LavSarkari" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/mrsarkarii" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/lavsarkari" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://discord.gg/s38aVM3XTg" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-ambient-plate" aria-hidden="true">
+        <img src="assets/hero-ambient.jpg" alt="" />
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-mouse-light" id="heroMouseLight" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="line-mask"><span class="line-inner">Lav Sarkari</span></span>
+              <span class="line-mask"><span class="line-inner hero-serif-row"><em>Security tools</em></span></span>
+              <span class="line-mask"><span class="line-inner">&amp; side projects.</span></span>
+            </h1>
+
+            <p class="hero-lead reveal-hero">
+              I'm from India. I study computer science, poke at web apps until something breaks, and write scripts to automate the boring parts.
+            </p>
+
+            <div class="hero-ctas reveal-hero">
+              <a href="#projects" class="btn btn-primary">
+                <span>See projects</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <button type="button" class="btn btn-ghost" id="heroTermBtn">
+                <span>Terminal</span>
+                <kbd>~</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-telemetry reveal-hero">
+          <div class="telemetry-item">
+            <span class="mono-tag muted">PUBLIC REPOS</span>
+            <span class="telemetry-val" id="heroReposCount">64</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="mono-tag muted">CONTRIBUTIONS / YR</span>
+            <span class="telemetry-val" id="heroContribCount">1,176</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="mono-tag muted">MAINLY</span>
+            <span class="telemetry-val">Security &amp; Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAPABILITIES STRIP ==================== -->
+    <section class="capabilities-band" aria-label="Core areas">
+      <div class="container capabilities-list">
+        <span>Cybersecurity</span>
+        <span>Web Security</span>
+        <span>Reconnaissance</span>
+        <span>Automation</span>
+        <span>Python</span>
+        <span>TypeScript</span>
+        <span>Kali Linux</span>
+        <span>Bash</span>
+        <span>ESP32</span>
+        <span>AI Security</span>
+        <span>Chess</span>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & BENTO TELEMETRY ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index mono-tag">01 / About</span>
+          <h2 class="section-title">A bit about <em>me</em>.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Profile Bio Card with Mode Switcher -->
+          <article class="bento-card bento-bio spotlight-card reveal">
+            <div class="card-head">
+              <div class="avatar-row">
+                <img src="https://avatars.githubusercontent.com/u/69592007?v=4" alt="Lav Sarkari" class="avatar-img" loading="lazy" />
+                <div>
+                  <h3 class="card-name">Lav Sarkari</h3>
+                  <p class="mono-tag muted">@LavSarkari · India</p>
+                </div>
+              </div>
+              <div class="mode-switcher" role="tablist" aria-label="About tabs">
+                <button class="mode-btn active" role="tab" aria-selected="true" data-mode="systems">Code</button>
+                <button class="mode-btn" role="tab" aria-selected="false" data-mode="security">Security</button>
+                <button class="mode-btn" role="tab" aria-selected="false" data-mode="builder">School</button>
+              </div>
+            </div>
+
+            <div class="bio-body" id="bioBody">
+              <p class="bio-main">
+                Mostly writing Python, TypeScript, and Bash. I like building small tools that save time, especially for recon and backend stuff.
+              </p>
+              <div class="bio-tags">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">TypeScript</span>
+                <span class="tag-pill">Bash</span>
+                <span class="tag-pill">Kali Linux</span>
+                <span class="tag-pill">Burp Suite</span>
+              </div>
+            </div>
+
+            <div class="bio-footer">
+              <div class="edu-chip">
+                <span class="mono-tag muted">CURRENT</span>
+                <span>B.Tech CSE (2025–)</span>
+              </div>
+              <div class="edu-chip">
+                <span class="mono-tag muted">COMPLETED</span>
+                <span>Diploma in IT (2024)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Stats Card -->
+          <article class="bento-card bento-stats spotlight-card reveal">
+            <div class="card-label-row">
+              <span class="mono-tag muted">GitHub stats</span>
+              <span class="live-chip" id="liveSyncBadge"><span class="live-dot"></span>SNAPSHOT</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-num" data-count="64" id="statPublicRepos">0</span>
+                <span class="stat-label">Public Repos</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" data-count="1176" id="statContribs">0</span>
+                <span class="stat-label">Contributions</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" data-count="38" id="statStars">0</span>
+                <span class="stat-label">Original Stars</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" data-count="41" id="statFollowers">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Language Distribution Card -->
+          <article class="bento-card bento-langs spotlight-card reveal">
+            <div class="card-label-row">
+              <span class="mono-tag muted">Languages</span>
+              <span class="mono-tag accent" id="langTotalLabel">47 original</span>
+            </div>
+            <div class="lang-bar" id="langBar" aria-label="Language distribution bar"></div>
+            <div class="lang-legend" id="langLegend"></div>
+          </article>
+
+          <!-- Contribution Heatmap Card -->
+          <article class="bento-card bento-heatmap spotlight-card reveal">
+            <div class="card-label-row">
+              <span class="mono-tag muted">Past year on GitHub</span>
+              <span class="mono-tag" id="heatmapTooltipText">Hover a day</span>
+            </div>
+            <div class="heatmap-scroll">
+              <div class="heatmap-grid" id="heatmapGrid" aria-label="GitHub contribution heatmap"></div>
+            </div>
+            <div class="heatmap-foot">
+              <span class="mono-tag muted">330 commits · 14 PRs · 17 new repos</span>
+              <div class="heatmap-scale" aria-hidden="true">
+                <span class="mono-tag muted">Less</span>
+                <span class="hm-cell lvl-0"></span>
+                <span class="hm-cell lvl-1"></span>
+                <span class="hm-cell lvl-2"></span>
+                <span class="hm-cell lvl-3"></span>
+                <span class="hm-cell lvl-4"></span>
+                <span class="mono-tag muted">More</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hobby: Chess -->
+          <a href="https://www.chess.com/member/lavontop" target="_blank" rel="noopener" class="bento-card bento-hobby chess-hover-card spotlight-card reveal" data-cursor="PLAY">
+            <div class="chess-shadow-board" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="chess-shadow-scrim" aria-hidden="true"></div>
+            <div class="hobby-top">
+              <span class="mono-tag muted">OFF-KEYBOARD</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <div class="hobby-body">
+              <div class="chess-mini" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <h3>Chess &gt; therapy</h3>
+                <p>Still bad at endgames, still playing on Chess.com.</p>
+                <div class="chess-ratings mono-tag" id="chessRatings">
+                  <span>Rapid <strong id="chessRapid">623</strong></span>
+                  <span class="sep">·</span>
+                  <span>Blitz <strong id="chessBlitz">577</strong></span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Hobby: Photography -->
+          <a href="https://in.pinterest.com/kairavnotfound/heheh/" target="_blank" rel="noopener" class="bento-card bento-hobby photo-hover-card spotlight-card reveal" data-cursor="VIEW">
+            <div class="photo-shadow-stack" aria-hidden="true">
+              <img src="assets/photos/photo-1.jpg" alt="" class="ps-img ps-1" loading="lazy" />
+              <img src="assets/photos/photo-2.jpg" alt="" class="ps-img ps-2" loading="lazy" />
+              <img src="assets/photos/photo-3.jpg" alt="" class="ps-img ps-3" loading="lazy" />
+            </div>
+            <div class="photo-shadow-scrim" aria-hidden="true"></div>
+            <div class="hobby-top">
+              <span class="mono-tag muted">Photos</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <div class="hobby-body">
+              <div class="aperture-glyph" aria-hidden="true">
+                <div class="aperture-ring"></div>
+                <div class="aperture-core"></div>
+              </div>
+              <div>
+                <h3>Photography</h3>
+                <p>Random pics I take when something looks good.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Minimal Live "Now" Strip -->
+        <div class="now-strip reveal" aria-label="Right now">
+          <div class="now-cell">
+            <span class="mono-tag muted">Building</span>
+            <a id="nowRepoLink" href="https://github.com/LavSarkari/bloodlight" target="_blank" rel="noopener" class="now-value">
+              <strong id="nowRepoName">bloodlight</strong>
+              <span class="muted" id="nowRepoDate">latest push</span>
+            </a>
+          </div>
+          <div class="now-cell">
+            <span class="mono-tag muted">Studying</span>
+            <div class="now-value">
+              <strong>B.Tech CSE</strong>
+              <span class="muted">2025–</span>
+            </div>
+          </div>
+          <div class="now-cell now-spotify-cell">
+            <span class="mono-tag muted">Spotify</span>
+            <a href="https://open.spotify.com/user/31ymkuiilca6qd47krpbz6okgig4" target="_blank" rel="noopener" class="now-value now-spotify">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              <strong id="nowSpotifyText">kaesthetic 🥀</strong>
+              <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED / PINNED PROJECTS ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head split-head reveal">
+          <div>
+            <span class="section-index mono-tag">02 / Projects</span>
+            <h2 class="section-title">Pinned <em>repos</em>.</h2>
+          </div>
+          <p class="section-sub">
+            The six projects pinned on my GitHub profile right now.
+          </p>
+        </div>
+
+        <div class="pinned-grid" id="pinnedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ALL REPOSITORIES ARCHIVE ==================== -->
+    <section class="section" id="archive">
+      <div class="container">
+        <div class="section-head split-head reveal">
+          <div>
+            <span class="section-index mono-tag">03 / Archive</span>
+            <h2 class="section-title">Everything <em>else</em>.</h2>
+          </div>
+          <p class="section-sub">
+            All my public non-fork repos. Search or filter by language.
+          </p>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="archive-controls reveal">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="repoSearch" placeholder="Search repos, topics, descriptions..." autocomplete="off" />
+            <kbd class="search-kbd">/</kbd>
+          </div>
+
+          <div class="archive-right-controls">
+            <select id="repoSort" class="sort-select" aria-label="Sort repositories">
+              <option value="pushed">Recently Pushed</option>
+              <option value="stars">Most Stars</option>
+              <option value="name">Alphabetical</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button type="button" class="view-btn active" data-view="grid" aria-label="Grid view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+              <button type="button" class="view-btn" data-view="list" aria-label="List view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter by language"></div>
+
+        <div class="repo-count-row mono-tag muted">
+          <span id="repoShowingLabel">Showing 12 of 47 repositories</span>
+        </div>
+
+        <div class="repos-grid" id="reposContainer"></div>
+
+        <div class="archive-more-wrap">
+          <button type="button" class="btn btn-ghost magnetic" id="loadMoreBtn" data-cursor="MORE">
+            <span>Show All Repositories</span>
+            <span class="mono-tag" id="remainingBadge">+36</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-hero reveal">
+          <span class="section-index mono-tag">04 / Contact</span>
+          <h2 class="contact-big">
+            Say <em>hi</em>.
+          </h2>
+          <p class="contact-sub">
+            Got a project idea, a bug to talk about, or just want to play chess? Email me or use the form below.
+          </p>
+
+          <button type="button" class="email-copy-btn magnetic" id="copyEmailBtn" data-email="luv.sarkari@gmail.com" data-cursor="COPY">
+            <span>luv.sarkari@gmail.com</span>
+            <span class="copy-badge" id="copyBadge">COPY</span>
+          </button>
+          <a href="mailto:lav.sarkariaiml24@smslucknow.ac.in" class="mono-tag muted" style="text-transform:none;letter-spacing:0.02em;">or lav.sarkariaiml24@smslucknow.ac.in</a>
+        </div>
+
+        <div class="contact-grid reveal">
+          <!-- Social Links -->
+          <div class="social-grid">
+            <a href="https://github.com/LavSarkari" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span class="mono-tag muted">Code</span>
+              </div>
+              <strong>GitHub</strong>
+              <span class="social-handle">@LavSarkari</span>
+            </a>
+
+            <a href="https://twitter.com/mrsarkarii" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span class="mono-tag muted">Social</span>
+              </div>
+              <strong>X / Twitter</strong>
+              <span class="social-handle">@mrsarkarii</span>
+            </a>
+
+            <a href="https://linkedin.com/in/lavsarkari" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span class="mono-tag muted">Career</span>
+              </div>
+              <strong>LinkedIn</strong>
+              <span class="social-handle">in/lavsarkari</span>
+            </a>
+
+            <a href="https://discord.gg/s38aVM3XTg" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                <span class="mono-tag muted">Community</span>
+              </div>
+              <strong>Discord</strong>
+              <span class="social-handle">Join Server</span>
+            </a>
+
+            <a href="https://instagram.com/mrsarkariji" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span class="mono-tag muted">Photos</span>
+              </div>
+              <strong>Instagram</strong>
+              <span class="social-handle">@mrsarkariji</span>
+            </a>
+
+            <a href="https://www.chess.com/member/lavontop" target="_blank" rel="noopener" class="social-card spotlight-card">
+              <div class="social-card-top">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 4-2 2 2 7H8l2-7-2-2 1-4z"/><path d="M6 20h12"/></svg>
+                <span class="mono-tag muted">Games</span>
+              </div>
+              <strong>Chess.com</strong>
+              <span class="social-handle">lavontop</span>
+            </a>
+          </div>
+
+          <!-- Contact Form -->
+          <form class="contact-form spotlight-card" id="contactForm" action="https://formspree.io/f/xblkzkll" method="POST">
+            <div class="form-head">
+              <span class="form-title">Send a message</span>
+              <span class="mono-tag muted">Goes straight to my inbox</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="senderName">Name</label>
+                <input id="senderName" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field-group">
+                <label for="senderEmail">Email</label>
+                <input id="senderEmail" name="email" type="email" placeholder="you@domain.com" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="5" placeholder="Say hello, pitch an idea, or talk shop..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" id="submitFormBtn">
+              <span>Send Message</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-meta-row">
+      <div class="footer-left">
+        <span class="mono-tag muted">© <span id="footerYear">2027</span> · India</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-tag muted">Press <kbd>~</kbd> for terminal</span>
+        <a href="#hero" class="mono-tag back-top">Back to top ↑</a>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="footer-wordmark">Lav Sarkari</div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DOSSIER MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div class="modal-meta">
+        <span class="mono-tag accent" id="modalIndex">PROJECT 01</span>
+        <span class="lang-badge" id="modalLang">Python</span>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Project Name</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-stats">
+        <div class="modal-stat"><span class="mono-tag muted">STARS</span><strong id="modalStars">0</strong></div>
+        <div class="modal-stat"><span class="mono-tag muted">FORKS</span><strong id="modalForks">0</strong></div>
+        <div class="modal-stat"><span class="mono-tag muted">LAST PUSH</span><strong id="modalDate">—</strong></div>
+      </div>
+
+      <div class="modal-topics" id="modalTopics"></div>
+
+      <div class="modal-actions">
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+          <span>View Source on GitHub</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a id="modalLiveLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost hidden">
+          <span>Live / Package</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE HACKER TERMINAL ==================== -->
+  <div class="terminal-backdrop" id="terminalBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Interactive Terminal">
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <div class="terminal-dots">
+          <button type="button" class="t-dot t-close" id="termCloseDot" aria-label="Close terminal"></button>
+          <span class="t-dot t-min"></span>
+          <span class="t-dot t-max"></span>
+        </div>
+        <span class="mono-tag terminal-title">lav@sarkari:~ — interactive shell</span>
+        <button type="button" class="mono-tag muted terminal-esc" id="termCloseBtn">ESC</button>
+      </div>
+      <div class="terminal-output" id="terminalOutput"></div>
+      <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+        <span class="terminal-prompt">lav@github:~$</span>
+        <input type="text" id="terminalInput" spellcheck="false" autocomplete="off" placeholder="type 'help' to begin..." />
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
