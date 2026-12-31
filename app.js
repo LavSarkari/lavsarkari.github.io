@@ -821,8 +821,16 @@
       e.preventDefault();
       if (!status || !submitBtn) return;
 
+      const name = ($('#senderName')?.value || '').trim();
+      const email = ($('#senderEmail')?.value || '').trim();
+      const message = ($('#senderMessage')?.value || '').trim();
+      const subject = `Message from ${name || 'Portfolio Visitor'}`;
+      const bodyText = `${message}\n\n—\nFrom: ${name}\nReply to: ${email}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=luv.sarkari@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      const mailtoUrl = `mailto:luv.sarkari@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
       status.classList.remove('error');
-      status.textContent = 'Transmitting message...';
+      status.textContent = 'Sending...';
       submitBtn.disabled = true;
 
       try {
@@ -832,15 +840,17 @@
           headers: { Accept: 'application/json' }
         });
         if (res.ok) {
-          status.textContent = '✓ Transmission received. I will get back to you soon!';
+          status.textContent = 'Sent. I will get back to you soon.';
           form.reset();
           showToast('Message sent!');
         } else {
-          throw new Error('Failed');
+          throw new Error('Formspree returned non-OK');
         }
       } catch {
-        status.classList.add('error');
-        status.textContent = 'Transmission failed — please email luv.sarkari@gmail.com directly.';
+        // Fallback: open pre-filled Gmail compose so the message is never lost
+        status.innerHTML = `Opening Gmail with your message... <a href="${gmailUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink)">Open Gmail</a> · <a href="${mailtoUrl}" style="text-decoration:underline;color:var(--ink)">Mail app</a>`;
+        showToast('Opening Gmail...');
+        window.open(gmailUrl, '_blank', 'noopener');
       } finally {
         submitBtn.disabled = false;
       }
