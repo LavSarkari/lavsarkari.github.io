@@ -215,22 +215,15 @@
         }
       }
 
-      // Subtle cinematic parallax & fade on hero headline + grid & plate depth
-      const heroGrid = $('.hero-grid-lines');
+      // Subtle upward cinematic lift & smooth fade (never overlaps the section below)
       const heroPlate = $('.hero-ambient-plate');
       if (heroLayout && !prefersReduced) {
         const vh = window.innerHeight;
-        if (scrollTop < vh * 1.15) {
-          const shift = scrollTop * 0.24;
-          const fade = Math.max(0, 1 - scrollTop / (vh * 0.85));
-          heroLayout.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-          heroLayout.style.opacity = fade.toFixed(3);
-          if (heroGrid) {
-            heroGrid.style.transform = `translate3d(0, ${(scrollTop * -0.14).toFixed(1)}px, 0)`;
-          }
-          if (heroPlate) {
-            heroPlate.style.transform = `translate3d(0, ${(scrollTop * 0.12).toFixed(1)}px, 0)`;
-          }
+        const p = Math.max(0, Math.min(1, scrollTop / (vh * 0.8)));
+        heroLayout.style.transform = `translate3d(0, ${(-p * 42).toFixed(1)}px, 0)`;
+        heroLayout.style.opacity = (1 - Math.pow(p, 1.4)).toFixed(3);
+        if (heroPlate) {
+          heroPlate.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0)`;
         }
       }
 
@@ -271,7 +264,16 @@
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          onScroll();
+          scrollTicking = false;
+        });
+      }
+    }, { passive: true });
     onScroll();
   }
 

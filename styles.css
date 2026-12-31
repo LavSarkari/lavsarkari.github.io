@@ -290,7 +290,6 @@ body.is-ready .cinema-curtain::after { transform: scaleY(0); }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   will-change: opacity, transform;
-  transition: opacity 0.12s linear, transform 0.12s linear;
 }
 
 .nav-brand {
@@ -305,7 +304,6 @@ body.is-ready .cinema-curtain::after { transform: scaleY(0); }
   transform: translateY(12px);
   pointer-events: none;
   will-change: opacity, transform;
-  transition: opacity 0.12s linear, transform 0.12s linear;
 }
 
 .nav-brand.is-visible {
