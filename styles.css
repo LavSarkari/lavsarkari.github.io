@@ -3229,6 +3229,248 @@ body.is-ready .reveal-hero {
   .chess-shadow-board { display: none; }
 }
 
+/* ==================== SURGICAL MOBILE OPTIMIZATION (<= 760px & <= 420px) ==================== */
+@media (max-width: 760px) {
+  :root {
+    --container: min(100% - 1.5rem, 100%);
+  }
+
+  .site-header {
+    height: 58px;
+  }
+
+  .nav-clock,
+  .nav-brand {
+    font-size: 0.78rem;
+  }
+
+  .nav-clock .sep {
+    display: inline;
+  }
+
+  .nav-actions {
+    gap: 0.4rem;
+  }
+
+  .nav-term-btn {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Hero mobile rhythm */
+  .hero {
+    min-height: 92svh;
+    padding: 5.5rem 0 2.5rem;
+  }
+
+  .hero-ambient-plate img {
+    object-position: 74% center;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 10.6vw, 3.35rem);
+    line-height: 1.03;
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .hero-ctas .btn {
+    min-height: 46px;
+    padding: 0.78rem 1.15rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    padding-top: 1.25rem;
+  }
+
+  .hero-telemetry .telemetry-item:last-child {
+    grid-column: span 2;
+  }
+
+  /* Capabilities horizontal wrap with comfortable spacing */
+  .capabilities-band {
+    padding: 0.95rem 0;
+  }
+
+  .capabilities-list {
+    justify-content: flex-start;
+    gap: 0.5rem 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  /* Section & Card padding */
+  .section {
+    padding: 3.4rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 1.65rem;
+  }
+
+  .bento-card,
+  .pinned-card {
+    padding: 1.2rem;
+  }
+
+  .mode-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mode-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.38rem 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  /* Smooth touch scroll on heatmap */
+  .heatmap-scroll {
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    mask-image: linear-gradient(90deg, black 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, black 88%, transparent 100%);
+  }
+
+  /* Archive controls: swipeable filter pills + clean toolbar */
+  .search-wrap {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .search-kbd {
+    display: none;
+  }
+
+  .archive-right-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sort-select {
+    flex: 1;
+    min-height: 42px;
+  }
+
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.3rem;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    min-height: 36px;
+  }
+
+  /* Prevent iOS auto-zoom on form/search/terminal inputs */
+  .search-wrap input,
+  .field-group input,
+  .field-group textarea,
+  .terminal-input-row input {
+    font-size: 16px;
+  }
+
+  /* Email copy button & Contact */
+  .email-copy-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.72rem 0.72rem 0.72rem 1.05rem;
+    font-size: 0.82rem;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .social-card {
+    padding: 1rem;
+    min-height: 104px;
+  }
+
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  /* Footer wordmark crisp mobile fit */
+  .footer-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .footer-wordmark {
+    font-size: clamp(2.4rem, 13.8vw, 4.4rem);
+    line-height: 0.9;
+  }
+
+  /* Modal & Terminal comfortable on phones */
+  .modal-backdrop,
+  .terminal-backdrop {
+    padding: 0.75rem;
+    align-items: end;
+  }
+
+  .modal-panel {
+    padding: 1.35rem 1.2rem;
+    border-radius: 18px;
+    max-height: 88svh;
+    overflow-y: auto;
+  }
+
+  .terminal-window {
+    height: 76svh;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-ctas {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-clock span:first-child,
+  .nav-clock .sep {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
