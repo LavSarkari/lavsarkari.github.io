@@ -34,7 +34,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Minimal Wordmark Intro Curtain ----------
+  // ---------- macOS-Style Minimal Boot Screen ----------
   function initPreloader() {
     const veil = $('#introVeil');
     if (!veil || prefersReduced) {
@@ -47,15 +47,17 @@
     document.body.classList.add('is-loading');
 
     requestAnimationFrame(() => {
-      veil.classList.add('is-show');
+      requestAnimationFrame(() => {
+        veil.classList.add('is-show');
+      });
     });
 
     setTimeout(() => {
       veil.classList.add('is-exit');
       document.body.classList.remove('is-loading');
       document.body.classList.add('is-ready');
-      setTimeout(() => veil.remove(), 950);
-    }, 820);
+      setTimeout(() => veil.remove(), 600);
+    }, 980);
   }
 
   // ---------- Live IST Clock ----------
