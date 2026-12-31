@@ -401,8 +401,10 @@
     }).join('');
   }
 
-  // ---------- 52-Week Contribution Heatmap ----------
-  function renderHeatmap() {
+  // ---------- 52-Week Contribution Heatmap (Animated & Live) ----------
+  let heatmapObs = null;
+
+  function renderHeatmap(animateNow = false) {
     const grid = $('#heatmapGrid');
     const tip = $('#heatmapTooltipText');
     if (!grid || !DATA?.heatmap?.length) return;
@@ -411,8 +413,9 @@
     const maxCount = Math.max(1, ...cells.map((c) => c[1]));
 
     const frag = document.createDocumentFragment();
-    cells.forEach(([date, count]) => {
+    cells.forEach(([date, count], idx) => {
       const cell = document.createElement('span');
+      const col = Math.floor(idx / 7);
       let lvl = 0;
       if (count > 0) {
         const ratio = count / maxCount;
@@ -422,6 +425,7 @@
         else lvl = 1;
       }
       cell.className = `hm-cell lvl-${lvl}`;
+      cell.style.setProperty('--col', String(col));
       cell.dataset.date = date;
       cell.dataset.count = String(count);
       cell.setAttribute('aria-label', `${count} contributions on ${date}`);
@@ -431,11 +435,53 @@
       frag.appendChild(cell);
     });
 
+    grid.classList.remove('is-animated');
     grid.innerHTML = '';
     grid.appendChild(frag);
-    grid.addEventListener('pointerleave', () => {
+    grid.onpointerleave = () => {
       if (tip) tip.textContent = 'Hover a day';
-    });
+    };
+
+    if (prefersReduced || animateNow) {
+      void grid.offsetWidth;
+      grid.classList.add('is-animated');
+      return;
+    }
+
+    if (!heatmapObs) {
+      heatmapObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          entries[0].target.classList.add('is-animated');
+          heatmapObs.unobserve(entries[0].target);
+        }
+      }, { threshold: 0.2 });
+    }
+    heatmapObs.observe(grid);
+  }
+
+  async function tryLiveHeatmap() {
+    try {
+      const res = await fetch('https://github-contributions-api.jogruber.de/v4/LavSarkari?y=last');
+      if (!res.ok) return;
+      const json = await res.json();
+      if (!Array.isArray(json?.contributions) || !json.contributions.length) return;
+
+      DATA.heatmap = json.contributions.map((d) => [d.date, Number(d.count) || 0]);
+      const total = json.total?.lastYear ?? DATA.heatmap.reduce((s, d) => s + d[1], 0);
+      if (typeof total === 'number' && total > 0) {
+        DATA.stats.totalContributions = total;
+        const heroC = $('#heroContribCount');
+        if (heroC) heroC.textContent = total.toLocaleString();
+        const statC = $('#statContribs');
+        if (statC) {
+          statC.dataset.count = String(total);
+          statC.textContent = total.toLocaleString();
+        }
+      }
+      renderHeatmap(true);
+    } catch {
+      // Silently keep embedded snapshot on offline/rate-limit
+    }
   }
 
   // ---------- Pinned Flagship Projects ----------
@@ -1194,6 +1240,7 @@
     initCounters();
     initTabTitle();
     tryLiveSync();
+    tryLiveHeatmap();
     tryChessSync();
     tryLatestRepoSync();
   });

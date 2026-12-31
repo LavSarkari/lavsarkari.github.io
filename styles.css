@@ -1265,6 +1265,28 @@ body.is-ready .reveal-hero {
   transition: transform 0.12s ease;
 }
 
+/* Diagonal wave entrance for Past Year on GitHub heatmap */
+@keyframes hmCellIn {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heatmap-grid .hm-cell {
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.heatmap-grid.is-animated .hm-cell {
+  animation: hmCellIn 0.42s var(--ease) both;
+  animation-delay: calc(var(--col, 0) * 14ms);
+}
+
 .heatmap-grid .hm-cell:hover {
   transform: scale(1.35);
   outline: 1px solid var(--ink-dim);
@@ -2779,6 +2801,28 @@ body.is-ready .reveal-hero {
 /* Comfy heatmap cell hover pop */
 .heatmap-grid .hm-cell {
   transition: transform 0.18s var(--ease), border-radius 0.18s ease, opacity 0.18s ease;
+}
+
+/* Diagonal wave entrance for Past Year on GitHub heatmap */
+@keyframes hmCellIn {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heatmap-grid .hm-cell {
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.heatmap-grid.is-animated .hm-cell {
+  animation: hmCellIn 0.42s var(--ease) both;
+  animation-delay: calc(var(--col, 0) * 14ms);
 }
 
 .heatmap-grid .hm-cell:hover {
