@@ -2825,22 +2825,81 @@ body.is-ready .reveal-hero {
   animation-delay: calc(var(--col, 0) * 14ms);
 }
 
-/* Hover focus & column highlight on heatmap matrix */
+/* Fluid neighbor ripple on Past Year on GitHub heatmap */
 .heatmap-grid:hover .hm-cell {
-  opacity: 0.58;
+  opacity: 0.45;
+  transition: transform 0.2s var(--ease), opacity 0.2s ease, border-radius 0.2s ease;
 }
 
 .heatmap-grid:hover .hm-cell.col-hover {
-  opacity: 0.92;
+  opacity: 0.78;
+}
+
+.heatmap-grid:hover .hm-cell.near-2 {
+  opacity: 0.85;
+  transform: scale(1.16);
+  z-index: 2;
+}
+
+.heatmap-grid:hover .hm-cell.near-1 {
+  opacity: 0.96;
+  transform: scale(1.36);
+  border-radius: 2.5px;
+  z-index: 3;
 }
 
 .heatmap-grid .hm-cell:hover {
   opacity: 1 !important;
-  transform: scale(1.65);
+  transform: scale(1.68) !important;
   border-radius: 3px;
-  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(255, 255, 255, 0.9);
   z-index: 5;
   position: relative;
+}
+
+/* Language bar hover sync with legend */
+.lang-bar .lang-seg {
+  transition: opacity 0.22s ease, transform 0.28s var(--ease);
+}
+
+.lang-bar.has-focus .lang-seg {
+  opacity: 0.24;
+}
+
+.lang-bar.has-focus .lang-seg.is-focus {
+  opacity: 1;
+  transform: scaleY(1.35);
+}
+
+.lang-legend .lang-item {
+  padding: 0.22rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 6px;
+  cursor: default;
+  transition: background 0.2s ease, transform 0.25s var(--ease), color 0.2s ease;
+}
+
+.lang-legend .lang-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+/* Now strip value gentle slide */
+.now-cell .mono-tag {
+  transition: color 0.22s ease;
+}
+
+.now-cell .now-value {
+  transition: transform 0.28s var(--ease);
+}
+
+.now-cell:hover .mono-tag {
+  color: var(--ink-dim);
+}
+
+.now-cell:hover .now-value {
+  transform: translateX(3px);
 }
 
 /* Subtle glide on Back to Top */

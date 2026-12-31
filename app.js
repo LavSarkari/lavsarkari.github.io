@@ -384,13 +384,13 @@
 
     bar.innerHTML = sorted.map(([lang, n]) => {
       const pct = (n / total) * 100;
-      return `<div class="lang-seg" style="width:${pct.toFixed(2)}%;background:${colors[lang] || '#8b949e'}" title="${escapeHTML(lang)}: ${n} repos (${pct.toFixed(1)}%)"></div>`;
+      return `<div class="lang-seg" data-lang="${escapeHTML(lang)}" style="width:${pct.toFixed(2)}%;background:${colors[lang] || '#8b949e'}" title="${escapeHTML(lang)}: ${n} repos (${pct.toFixed(1)}%)"></div>`;
     }).join('');
 
     legend.innerHTML = sorted.slice(0, 6).map(([lang, n]) => {
       const pct = ((n / total) * 100).toFixed(0);
       return `
-        <div class="lang-item">
+        <div class="lang-item" data-lang="${escapeHTML(lang)}">
           <span class="lang-item-left">
             <span class="lang-dot" style="background:${colors[lang] || '#8b949e'}"></span>
             <span>${escapeHTML(lang)}</span>
@@ -399,6 +399,19 @@
         </div>
       `;
     }).join('');
+
+    // Cross-highlight matching language bar segment on legend hover
+    $$('.lang-item', legend).forEach((item) => {
+      const lang = item.dataset.lang;
+      item.addEventListener('pointerenter', () => {
+        bar.classList.add('has-focus');
+        $$('.lang-seg', bar).forEach((seg) => seg.classList.toggle('is-focus', seg.dataset.lang === lang));
+      });
+      item.addEventListener('pointerleave', () => {
+        bar.classList.remove('has-focus');
+        $$('.lang-seg', bar).forEach((seg) => seg.classList.remove('is-focus'));
+      });
+    });
   }
 
   // ---------- 52-Week Contribution Heatmap (Animated & Live) ----------
@@ -429,12 +442,23 @@
       cell.dataset.date = date;
       cell.dataset.count = String(count);
       cell.setAttribute('aria-label', `${count} contributions on ${date}`);
+      const row = idx % 7;
+      cell.dataset.col = String(col);
+      cell.dataset.row = String(row);
       cell.addEventListener('pointerenter', () => {
         if (tip) tip.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${date}`;
-        $$('.hm-cell.col-hover', grid).forEach((el) => el.classList.remove('col-hover'));
-        $$(`.hm-cell[data-col="${col}"]`, grid).forEach((el) => el.classList.add('col-hover'));
+        $$('.hm-cell.col-hover, .hm-cell.near-1, .hm-cell.near-2', grid).forEach((el) => {
+          el.classList.remove('col-hover', 'near-1', 'near-2');
+        });
+        $$('.hm-cell', grid).forEach((el) => {
+          const dc = Math.abs(Number(el.dataset.col) - col);
+          const dr = Math.abs(Number(el.dataset.row) - row);
+          const dist = Math.hypot(dc, dr);
+          if (dc === 0) el.classList.add('col-hover');
+          if (dist > 0 && dist <= 1.45) el.classList.add('near-1');
+          else if (dist > 1.45 && dist <= 2.3) el.classList.add('near-2');
+        });
       });
-      cell.dataset.col = String(col);
       frag.appendChild(cell);
     });
 
@@ -443,7 +467,9 @@
     grid.appendChild(frag);
     grid.onpointerleave = () => {
       if (tip) tip.textContent = 'Hover a day';
-      $$('.hm-cell.col-hover', grid).forEach((el) => el.classList.remove('col-hover'));
+      $$('.hm-cell.col-hover, .hm-cell.near-1, .hm-cell.near-2', grid).forEach((el) => {
+        el.classList.remove('col-hover', 'near-1', 'near-2');
+      });
     };
 
     if (prefersReduced || animateNow) {
