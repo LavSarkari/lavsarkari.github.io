@@ -431,7 +431,10 @@
       cell.setAttribute('aria-label', `${count} contributions on ${date}`);
       cell.addEventListener('pointerenter', () => {
         if (tip) tip.textContent = `${count} contribution${count === 1 ? '' : 's'} on ${date}`;
+        $$('.hm-cell.col-hover', grid).forEach((el) => el.classList.remove('col-hover'));
+        $$(`.hm-cell[data-col="${col}"]`, grid).forEach((el) => el.classList.add('col-hover'));
       });
+      cell.dataset.col = String(col);
       frag.appendChild(cell);
     });
 
@@ -440,6 +443,7 @@
     grid.appendChild(frag);
     grid.onpointerleave = () => {
       if (tip) tip.textContent = 'Hover a day';
+      $$('.hm-cell.col-hover', grid).forEach((el) => el.classList.remove('col-hover'));
     };
 
     if (prefersReduced || animateNow) {

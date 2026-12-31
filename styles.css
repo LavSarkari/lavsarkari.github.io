@@ -2825,11 +2825,22 @@ body.is-ready .reveal-hero {
   animation-delay: calc(var(--col, 0) * 14ms);
 }
 
+/* Hover focus & column highlight on heatmap matrix */
+.heatmap-grid:hover .hm-cell {
+  opacity: 0.58;
+}
+
+.heatmap-grid:hover .hm-cell.col-hover {
+  opacity: 0.92;
+}
+
 .heatmap-grid .hm-cell:hover {
-  transform: scale(1.42);
+  opacity: 1 !important;
+  transform: scale(1.65);
   border-radius: 3px;
-  outline: 1px solid rgba(255, 255, 255, 0.6);
-  z-index: 2;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  z-index: 5;
+  position: relative;
 }
 
 /* Subtle glide on Back to Top */
