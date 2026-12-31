@@ -3210,40 +3210,6 @@ body.is-ready .reveal-hero {
   .chess-shadow-board { display: none; }
 }
 
-/* ==================== SCROLL-SCRUBBED WORD BRIDGE (AWWWARDS STYLE) ==================== */
-.bridge-word {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  pointer-events: none;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--ink);
-  white-space: nowrap;
-  opacity: 0;
-  transform-origin: left top;
-  will-change: transform, opacity;
-  letter-spacing: -0.02em;
-}
-
-/* Each section's italicized landing word starts dark/ghosted until the flying word docks into it */
-[data-bridge-target] {
-  display: inline-block;
-  transition: opacity 0.18s linear, color 0.25s ease;
-}
-
-[data-bridge-target].bridge-waiting {
-  color: rgba(237, 237, 237, 0.08);
-}
-
-@media (max-width: 760px) {
-  .bridge-word { display: none; }
-  [data-bridge-target].bridge-waiting { color: var(--ink-dim); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
