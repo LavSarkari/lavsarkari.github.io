@@ -34,12 +34,28 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Instant Calm Ready ----------
+  // ---------- Minimal Wordmark Intro Curtain ----------
   function initPreloader() {
-    const preloader = $('#preloader');
-    preloader?.classList.add('is-done');
-    document.body.classList.remove('is-loading');
-    requestAnimationFrame(() => document.body.classList.add('is-ready'));
+    const veil = $('#introVeil');
+    if (!veil || prefersReduced) {
+      veil?.remove();
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      return;
+    }
+
+    document.body.classList.add('is-loading');
+
+    requestAnimationFrame(() => {
+      veil.classList.add('is-show');
+    });
+
+    setTimeout(() => {
+      veil.classList.add('is-exit');
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      setTimeout(() => veil.remove(), 950);
+    }, 820);
   }
 
   // ---------- Live IST Clock ----------
