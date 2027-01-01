@@ -34,7 +34,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Unified Cinematic Opening Sequence (Frame 0 = Poster) ----------
+  // ---------- Cinema Aperture Iris Reveal ----------
   function initPreloader() {
     document.body.classList.remove('is-loading');
 
@@ -43,17 +43,15 @@
       return;
     }
 
-    // Double rAF ensures Frame 0 paints cleanly before triggering the synchronized opening timeline
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         document.body.classList.add('is-ready');
       });
     });
 
-    // After the opening shot settles (~1.9s), hand off smoothly to the slow ambient drift
     setTimeout(() => {
       document.body.classList.add('shot-settled');
-    }, 1950);
+    }, 1500);
   }
 
   // ---------- Live IST Clock ----------
