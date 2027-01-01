@@ -957,8 +957,7 @@
 
     if (!termInitialized) {
       termInitialized = true;
-      printLine(`<span class="term-cmd">LavSarkari OS v4.0</span> — pure HTML / CSS / JS shell`);
-      printLine(`<span class="term-dim">Type 'help' to see available commands. Press Esc or 'exit' to close.</span>`);
+      printLine(`<span class="term-dim">Type 'help' for commands. Esc or 'exit' to close.</span>`);
       printLine('');
     }
     setTimeout(() => $('#terminalInput')?.focus(), 80);
