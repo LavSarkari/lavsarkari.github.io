@@ -370,22 +370,47 @@ kbd {
   transition: none;
 }
 
+/* Seamless bleed-in handoff: hero settles into focus AS the chessboard clears */
+.hero {
+  transform: scale(1.04);
+  opacity: 0.68;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease;
+  will-change: transform, opacity;
+}
+
+body.is-ready .hero {
+  transform: scale(1);
+  opacity: 1;
+}
+
 .site-header {
-  transition: background 0.35s ease, border-color 0.35s ease;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.8s ease 0.35s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    background 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.hero-telemetry {
-  position: relative;
-  border-top: 1px solid var(--line) !important;
-}
-
-.hero-telemetry::before {
-  display: none !important;
+body.is-ready .site-header {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-ambient-plate img {
+  transform: scale(1.07);
+  filter: brightness(0.75);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 1.2s ease;
+  animation: none;
+}
+
+body.is-ready .hero-ambient-plate img {
   transform: scale(1);
   filter: brightness(1);
+}
+
+body.shot-settled .hero-ambient-plate img {
   animation: heroCalmDrift 24s ease-in-out infinite;
 }
 
