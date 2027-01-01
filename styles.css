@@ -208,96 +208,116 @@ kbd {
   100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
 }
 
-/* Refined macOS-style minimal boot screen */
+/* ==================== SPLIT-SHUTTER HORIZON DECODE LOADER ==================== */
 .cinema-curtain { display: none !important; }
 
-.intro-veil {
+.shutter-loader {
   position: fixed;
   inset: 0;
   z-index: 280;
-  background: radial-gradient(circle at 50% 48%, #0b0b0d 0%, #000000 68%);
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  opacity: 1;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
+  pointer-events: all;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.intro-veil.is-exit {
-  opacity: 0;
+.shutter-loader.is-open {
   pointer-events: none;
 }
 
-.intro-boot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-}
-
-.intro-veil.is-exit .intro-boot {
-  transform: scale(1.035) translateY(-6px);
-  opacity: 0;
-}
-
-.intro-word-mask {
+.shutter-half {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background: #050505;
   overflow: hidden;
-  padding: 0.1em 0;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.intro-word {
+.shutter-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.shutter-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+}
+
+.shutter-loader.is-open .shutter-top {
+  transform: translateY(-102%);
+}
+
+.shutter-loader.is-open .shutter-bottom {
+  transform: translateY(102%);
+}
+
+.shutter-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(245, 245, 247, 0.82);
+  transform: scaleX(0);
+  transform-origin: center center;
+  z-index: 2;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.shutter-loader.is-armed .shutter-line {
+  transform: scaleX(1);
+}
+
+.shutter-loader.is-open .shutter-line {
+  opacity: 0;
+  transform: scaleX(1.02);
+}
+
+.shutter-word-wrap {
+  overflow: hidden;
+  padding-inline: 0.4rem;
+}
+
+.shutter-word {
   display: block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
   color: #f5f5f7;
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.intro-veil.is-show .intro-word {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.intro-progress-track {
-  width: 210px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.4s ease 0.12s;
-}
-
-.intro-veil.is-show .intro-progress-track {
-  opacity: 1;
-}
-
-.intro-progress-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 999px;
-  background: #f5f5f7;
-  will-change: width;
-}
-
-.intro-pct {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: rgba(245, 245, 247, 0.42);
   font-variant-numeric: tabular-nums;
-  opacity: 0;
-  transition: opacity 0.4s ease 0.18s;
+  will-change: transform, opacity;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
 }
 
-.intro-veil.is-show .intro-pct {
+.top-word-wrap .shutter-word {
+  transform: translateY(115%);
+  opacity: 0;
+}
+
+.bottom-word-wrap .shutter-word {
+  transform: translateY(-115%);
+  opacity: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  color: rgba(245, 245, 247, 0.88);
+}
+
+.shutter-loader.is-armed .top-word-wrap .shutter-word,
+.shutter-loader.is-armed .bottom-word-wrap .shutter-word {
+  transform: translateY(0%);
   opacity: 1;
 }
 

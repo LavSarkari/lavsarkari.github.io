@@ -34,13 +34,13 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Refined macOS-Style Minimal Boot Screen ----------
+  // ---------- Split-Shutter Horizon Decode Loader ----------
   function initPreloader() {
-    const veil = $('#introVeil');
-    const fill = $('#introProgressFill');
-    const pctEl = $('#introPct');
-    if (!veil || prefersReduced) {
-      veil?.remove();
+    const loader = $('#introVeil');
+    const topWord = $('#shutterTop');
+    const bottomWord = $('#shutterBottom');
+    if (!loader || prefersReduced) {
+      loader?.remove();
       document.body.classList.remove('is-loading');
       document.body.classList.add('is-ready');
       return;
@@ -48,41 +48,38 @@
 
     document.body.classList.add('is-loading');
 
+    // Subtle crisp glyph decode animation
+    function scrambleTo(el, target, duration) {
+      if (!el) return;
+      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ01/._';
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const locked = Math.floor(p * target.length);
+        let out = '';
+        for (let i = 0; i < target.length; i++) {
+          if (i < locked || p >= 1) out += target[i];
+          else out += glyphs[Math.floor(Math.random() * glyphs.length)];
+        }
+        el.textContent = out;
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
     requestAnimationFrame(() => {
-      veil.classList.add('is-show');
+      loader.classList.add('is-armed');
+      scrambleTo(topWord, 'LAV', 620);
+      scrambleTo(bottomWord, 'SARKARI', 760);
     });
 
-    // Organic hardware-like progress curve (fast start, brief pause at ~68%, crisp finish)
-    const totalMs = 1150;
-    const start = performance.now();
-
-    function curve(t) {
-      if (t < 0.45) return (t / 0.45) * 0.62 * (1 - 0.15 * (1 - t / 0.45));
-      if (t < 0.65) return 0.62 + ((t - 0.45) / 0.2) * 0.08;
-      const u = (t - 0.65) / 0.35;
-      return 0.70 + 0.30 * (1 - Math.pow(1 - u, 3));
-    }
-
-    function step(now) {
-      const t = Math.min(1, (now - start) / totalMs);
-      const p = Math.min(1, curve(t));
-      const pct = Math.round(p * 100);
-      if (fill) fill.style.width = `${(p * 100).toFixed(2)}%`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
-
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        setTimeout(() => {
-          veil.classList.add('is-exit');
-          document.body.classList.remove('is-loading');
-          document.body.classList.add('is-ready');
-          setTimeout(() => veil.remove(), 650);
-        }, 160);
-      }
-    }
-
-    requestAnimationFrame(step);
+    // Hold briefly once locked, then part the top & bottom shutters along the center hairline
+    setTimeout(() => {
+      loader.classList.add('is-open');
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      setTimeout(() => loader.remove(), 920);
+    }, 1020);
   }
 
   // ---------- Live IST Clock ----------
