@@ -388,6 +388,54 @@
     display: none !important;
   }
 
+  /* ==================== LIVE AUTO-PLAYING CHESSBOARD ON MOBILE HERO ONLY ==================== */
+  .bg-chess {
+    opacity: 0.18 !important;
+    z-index: 0 !important;
+    transition: opacity 0.8s ease;
+  }
+
+  .bg-chess-board {
+    width: 102vmin !important;
+    height: 102vmin !important;
+    opacity: 0.9 !important;
+    transform: rotate(-8deg) scale(1.06) !important;
+    mask-image: radial-gradient(circle at 50% 48%, black 38%, transparent 82%) !important;
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, black 38%, transparent 82%) !important;
+  }
+
+  /* Make hero background transparent on mobile so the live chessboard breathes right behind typography */
+  .hero {
+    background: transparent !important;
+  }
+
+  .bgc-sq.light {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .bgc-sq.last {
+    background: rgba(255, 255, 255, 0.34) !important;
+  }
+
+  .bgc-piece {
+    font-size: 7.4vmin !important;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+
+  .bgc-piece.w {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .bgc-piece.b {
+    color: rgba(160, 160, 168, 0.65);
+  }
+
+  /* Keep hero copy razor-sharp over the living board */
+  .hero-layout {
+    position: relative;
+    z-index: 2;
+  }
+
   .hero-title .line-mask:first-child {
     display: block;
   }

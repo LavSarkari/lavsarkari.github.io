@@ -432,6 +432,9 @@
     if (!wrap || !board || prefersReduced) return;
     initMiniChess();
 
+    // On mobile the live auto-playing Opera Game controls the background board
+    if (window.innerWidth <= 760) return;
+
     const visible = window.scrollY > window.innerHeight * 0.6;
     wrap.classList.toggle('show', visible);
 
@@ -1460,6 +1463,110 @@
     if (yr) yr.textContent = String(new Date().getFullYear());
   }
 
+  // ---------- Continuous Looping Real Chess Match (Mobile Hero Only, ~2 min loop) ----------
+  // Based on Paul Morphy's Immortal Opera Game (1858) — 17 iconic moves ending in Qg8+ Nxg8 Rd8#!
+  const operaGameMoves = [
+    { moves: [['wP4', 4, 4]], captures: [] },                                    // 1. e4
+    { moves: [['bP4', 4, 3]], captures: [] },                                    // 1... e5
+    { moves: [['wN2', 5, 5]], captures: [] },                                    // 2. Nf3
+    { moves: [['bP3', 3, 2]], captures: [] },                                    // 2... d6
+    { moves: [['wP3', 3, 4]], captures: [] },                                    // 3. d4
+    { moves: [['bB1', 6, 4]], captures: [] },                                    // 3... Bg4
+    { moves: [['wP3', 4, 3]], captures: ['bP4'] },                               // 4. dxe5
+    { moves: [['bB1', 5, 5]], captures: ['wN2'] },                               // 4... Bxf3
+    { moves: [['wQ', 5, 5]], captures: ['bB1'] },                                // 5. Qxf3
+    { moves: [['bP3', 4, 3]], captures: ['wP3'] },                               // 5... dxe5
+    { moves: [['wB2', 2, 4]], captures: [] },                                    // 6. Bc4
+    { moves: [['bN2', 5, 2]], captures: [] },                                    // 6... Nf6
+    { moves: [['wQ', 1, 5]], captures: [] },                                     // 7. Qb3
+    { moves: [['bQ', 4, 1]], captures: [] },                                     // 7... Qe7
+    { moves: [['wN1', 2, 5]], captures: [] },                                    // 8. Nc3
+    { moves: [['bP2', 2, 2]], captures: [] },                                    // 8... c6
+    { moves: [['wB1', 6, 3]], captures: [] },                                    // 9. Bg5
+    { moves: [['bP1', 1, 3]], captures: [] },                                    // 9... b5
+    { moves: [['wN1', 1, 3]], captures: ['bP1'] },                               // 10. Nxb5
+    { moves: [['bP2', 1, 3]], captures: ['wN1'] },                               // 10... cxb5
+    { moves: [['wB2', 1, 3]], captures: ['bP2'] },                               // 11. Bxb5+
+    { moves: [['bN1', 3, 1]], captures: [] },                                    // 11... Nbd7
+    { moves: [['wK', 2, 7], ['wR1', 3, 7]], captures: [] },                      // 12. O-O-O
+    { moves: [['bR1', 3, 0]], captures: [] },                                    // 12... Rd8
+    { moves: [['wR1', 3, 1]], captures: ['bN1'] },                               // 13. Rxd7
+    { moves: [['bR1', 3, 1]], captures: ['wR1'] },                               // 13... Rxd7
+    { moves: [['wR2', 3, 7]], captures: [] },                                    // 14. Rd1
+    { moves: [['bQ', 4, 2]], captures: [] },                                     // 14... Qe6
+    { moves: [['wB2', 3, 1]], captures: ['bR1'] },                               // 15. Bxd7+
+    { moves: [['bN2', 3, 1]], captures: ['wB2'] },                               // 15... Nxd7
+    { moves: [['wQ', 1, 0]], captures: [] },                                     // 16. Qb8+ (Queen sacrifice!)
+    { moves: [['bN2', 1, 0]], captures: ['wQ'] },                                // 16... Nxb8
+    { moves: [['wR2', 3, 0]], captures: [] }                                     // 17. Rd8# (Checkmate!)
+  ];
+
+  let mobileChessTimer = null;
+
+  function applyBoardStep(timeline, stepIdx) {
+    const pos = {};
+    const captured = new Set();
+    initialPieces.forEach((p) => { pos[p.id] = [p.c, p.r]; });
+    let lastSq = null;
+    for (let i = 0; i <= stepIdx; i++) {
+      if (!timeline[i]) break;
+      (timeline[i].captures || []).forEach((id) => captured.add(id));
+      (timeline[i].moves || []).forEach(([id, c, r]) => {
+        pos[id] = [c, r];
+        lastSq = `${c},${r}`;
+      });
+    }
+    Object.entries(pos).forEach(([id, [c, r]]) => {
+      const el = $(`#bgc-${id}`);
+      if (!el) return;
+      el.style.transform = `translate3d(${c * 100}%, ${r * 100}%, 0)`;
+      el.classList.toggle('is-captured', captured.has(id));
+    });
+    $$('.bgc-sq.last').forEach((sq) => sq.classList.remove('last'));
+    if (lastSq) {
+      const target = $(`.bgc-sq[data-pos="${lastSq}"]`);
+      if (target) target.classList.add('last');
+    }
+  }
+
+  function initMobileAutoChess() {
+    if (prefersReduced) return;
+    const mq = window.matchMedia('(max-width: 760px)');
+
+    function stopLoop() {
+      if (mobileChessTimer) {
+        clearInterval(mobileChessTimer);
+        mobileChessTimer = null;
+      }
+    }
+
+    function startLoop() {
+      stopLoop();
+      if (!mq.matches) return;
+      initMiniChess();
+      const wrap = $('#bgChess');
+      if (wrap) wrap.classList.add('show');
+
+      let step = -1;
+      applyBoardStep(operaGameMoves, -1);
+
+      // 34 half-moves * 3.2s ≈ 109s (~2 minutes) then cleanly resets & loops like a living GIF
+      mobileChessTimer = setInterval(() => {
+        step++;
+        if (step >= operaGameMoves.length) {
+          step = -1;
+          applyBoardStep(operaGameMoves, -1);
+          return;
+        }
+        applyBoardStep(operaGameMoves, step);
+      }, 3200);
+    }
+
+    startLoop();
+    if (mq.addEventListener) mq.addEventListener('change', startLoop);
+    else if (mq.addListener) mq.addListener(startLoop);
+  }
+
   // ---------- Smooth Breakpoint Morph (Desktop <-> Mobile) ----------
   function initViewportMorph() {
     const mq = window.matchMedia('(max-width: 760px)');
@@ -1505,6 +1612,7 @@
     initCounters();
     initTabTitle();
     initViewportMorph();
+    initMobileAutoChess();
     tryLiveSync();
     tryLiveHeatmap();
     tryChessSync();
