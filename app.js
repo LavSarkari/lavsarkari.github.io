@@ -298,12 +298,13 @@
         railFill.style.height = `${(progress * 100).toFixed(1)}%`;
       }
 
-      // Active nav link & chapter HUD
-      let current = '';
+      // Active nav link & mobile bottom dock
+      let current = 'hero';
       for (const sec of sections) {
         if (scrollTop >= sec.offsetTop - 240) current = sec.id;
       }
       navLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === current));
+      $$('.dock-item').forEach((d) => d.classList.toggle('active', d.dataset.section === current));
 
       if (chapterHud) {
         const show = scrollTop > window.innerHeight * 0.45 && current && chapterLabels[current];
