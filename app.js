@@ -1460,6 +1460,29 @@
     if (yr) yr.textContent = String(new Date().getFullYear());
   }
 
+  // ---------- Smooth Breakpoint Morph (Desktop <-> Mobile) ----------
+  function initViewportMorph() {
+    const mq = window.matchMedia('(max-width: 760px)');
+    let morphTimer = null;
+
+    const handleChange = () => {
+      if (!prefersReduced) {
+        document.body.classList.remove('is-morphing');
+        void document.body.offsetWidth;
+        document.body.classList.add('is-morphing');
+        clearTimeout(morphTimer);
+        morphTimer = setTimeout(() => document.body.classList.remove('is-morphing'), 500);
+      }
+      // Refit heatmap (22 wks mobile / 52 wks desktop) & archive page size (6 mobile / 12 desktop)
+      renderHeatmap(true);
+      archiveState.pageSize = mq.matches ? 6 : 12;
+      renderRepos();
+    };
+
+    if (mq.addEventListener) mq.addEventListener('change', handleChange);
+    else if (mq.addListener) mq.addListener(handleChange);
+  }
+
   // ---------- Boot ----------
   document.addEventListener('DOMContentLoaded', () => {
     hydrateStats();
@@ -1481,6 +1504,7 @@
     initScrollEffects();
     initCounters();
     initTabTitle();
+    initViewportMorph();
     tryLiveSync();
     tryLiveHeatmap();
     tryChessSync();
