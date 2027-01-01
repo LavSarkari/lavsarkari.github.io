@@ -619,7 +619,8 @@
     const tip = $('#heatmapTooltipText');
     if (!grid || !DATA?.heatmap?.length) return;
 
-    const cells = DATA.heatmap.slice(-364); // neat 52 columns x 7 rows
+    const isMobileHm = window.innerWidth <= 760;
+    const cells = DATA.heatmap.slice(isMobileHm ? -154 : -364); // 22 weeks on mobile (zero scroll), 52 weeks on desktop
     const maxCount = Math.max(1, ...cells.map((c) => c[1]));
 
     const frag = document.createDocumentFragment();
