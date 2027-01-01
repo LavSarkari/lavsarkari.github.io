@@ -313,6 +313,9 @@
           chapterName.textContent = chapterLabels[current][1];
         }
       }
+
+      // Advance/rewind mini chess game smoothly based on scroll progress
+      updateMiniChess(pct);
     }
 
     let scrollTicking = false;
@@ -326,6 +329,96 @@
       }
     }, { passive: true });
     onScroll();
+  }
+
+  // ---------- Scroll-Synced Mini Chess Game (Ruy Lopez Opening) ----------
+  const chessTimeline = [
+    { at: 0, label: 'Start', moves: [] },
+    { at: 14, label: '1. e4', moves: [['wP4', 4, 4]] },
+    { at: 32, label: '1... e5', moves: [['bP4', 4, 3]] },
+    { at: 50, label: '2. Nf3', moves: [['wN2', 5, 5]] },
+    { at: 68, label: '2... Nc6', moves: [['bN1', 2, 2]] },
+    { at: 84, label: '3. Bb5', moves: [['wB2', 1, 3]] }
+  ];
+
+  const initialPieces = [
+    { id: 'wP4', glyph: '♟', side: 'w', c: 4, r: 6 },
+    { id: 'wN2', glyph: '♞', side: 'w', c: 6, r: 7 },
+    { id: 'wB2', glyph: '♝', side: 'w', c: 5, r: 7 },
+    { id: 'wK',  glyph: '♚', side: 'w', c: 4, r: 7 },
+    { id: 'wP3', glyph: '♟', side: 'w', c: 3, r: 6 },
+    { id: 'bP4', glyph: '♟', side: 'b', c: 4, r: 1 },
+    { id: 'bN1', glyph: '♞', side: 'b', c: 1, r: 0 },
+    { id: 'bK',  glyph: '♚', side: 'b', c: 4, r: 0 },
+    { id: 'bP3', glyph: '♟', side: 'b', c: 3, r: 1 },
+    { id: 'bP0', glyph: '♟', side: 'b', c: 0, r: 1 }
+  ];
+
+  let mghReady = false;
+  let lastMoveStep = -1;
+
+  function initMiniChess() {
+    const board = $('#mghBoard');
+    if (!board || mghReady) return;
+    mghReady = true;
+
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const sq = document.createElement('span');
+        sq.className = `mgh-sq ${(r + c) % 2 === 0 ? 'light' : ''}`;
+        sq.dataset.pos = `${c},${r}`;
+        frag.appendChild(sq);
+      }
+    }
+    initialPieces.forEach((p) => {
+      const el = document.createElement('span');
+      el.className = `mgh-piece ${p.side}`;
+      el.id = `mgh-${p.id}`;
+      el.textContent = p.glyph;
+      el.style.transform = `translate3d(${p.c * 12}px, ${p.r * 12}px, 0)`;
+      frag.appendChild(el);
+    });
+    board.appendChild(frag);
+  }
+
+  function updateMiniChess(pct) {
+    const hud = $('#miniGameHud');
+    const moveLabel = $('#mghMove');
+    if (!hud || window.innerWidth <= 1320) return;
+    initMiniChess();
+
+    hud.classList.toggle('show', window.scrollY > window.innerHeight * 0.35);
+
+    let step = 0;
+    for (let i = 0; i < chessTimeline.length; i++) {
+      if (pct >= chessTimeline[i].at) step = i;
+    }
+    if (step === lastMoveStep) return;
+    lastMoveStep = step;
+
+    // Reset positions to initial, then replay moves up to current step
+    const pos = {};
+    initialPieces.forEach((p) => { pos[p.id] = [p.c, p.r]; });
+    let lastSq = null;
+    for (let i = 0; i <= step; i++) {
+      chessTimeline[i].moves.forEach(([id, c, r]) => {
+        pos[id] = [c, r];
+        lastSq = `${c},${r}`;
+      });
+    }
+
+    Object.entries(pos).forEach(([id, [c, r]]) => {
+      const el = $(`#mgh-${id}`);
+      if (el) el.style.transform = `translate3d(${c * 12}px, ${r * 12}px, 0)`;
+    });
+
+    $$('.mgh-sq.last').forEach((sq) => sq.classList.remove('last'));
+    if (lastSq) {
+      const target = $(`.mgh-sq[data-pos="${lastSq}"]`);
+      if (target) target.classList.add('last');
+    }
+    if (moveLabel) moveLabel.textContent = chessTimeline[step].label;
   }
 
   // ---------- Animated Count-Up Stats ----------
