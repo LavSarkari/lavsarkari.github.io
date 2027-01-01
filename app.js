@@ -306,6 +306,14 @@
       navLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === current));
       $$('.dock-item').forEach((d) => d.classList.toggle('active', d.dataset.section === current));
 
+      // Tuck floating mobile dock smoothly away when unified footer island is visible
+      const mDock = $('#mobileDock');
+      const footerEl = $('#siteFooter');
+      if (mDock && footerEl) {
+        const footerTop = footerEl.getBoundingClientRect().top;
+        mDock.classList.toggle('is-docked', footerTop < window.innerHeight - 20);
+      }
+
       if (chapterHud) {
         const show = scrollTop > window.innerHeight * 0.45 && current && chapterLabels[current];
         chapterHud.classList.toggle('show', Boolean(show));
@@ -772,7 +780,7 @@
     sort: 'pushed',
     view: 'grid',
     showAll: false,
-    pageSize: 12
+    pageSize: window.innerWidth <= 760 ? 6 : 12
   };
 
   function initArchive() {
