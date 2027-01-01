@@ -126,91 +126,156 @@
     display: none !important;
   }
 
-  /* ==================== 3. POSTER HERO (LOWER THUMB ZONE) ==================== */
+  /* ==================== 3. REIMAGINED MOBILE EDITORIAL COVER HERO ==================== */
   .hero {
     min-height: 100svh;
-    align-items: flex-end;
-    padding: calc(4.5rem + env(safe-area-inset-top)) 0 2rem;
+    align-items: stretch;
+    padding: calc(3.9rem + env(safe-area-inset-top)) 0 calc(5.8rem + env(safe-area-inset-bottom));
+    background: #0a0a0a;
+  }
+
+  /* Architectural light photo becomes its own crisp rounded cinema cover card at the top */
+  .hero-ambient-plate {
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% - 1.5rem);
+    height: 30svh;
+    min-height: 195px;
+    max-height: 255px;
+    margin: 0 auto 1.35rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0e0e10;
+    overflow: hidden;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
   }
 
   .hero-ambient-plate img {
-    object-position: 78% 18%;
-    opacity: 0.9;
+    object-position: 72% 45%;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    filter: contrast(1.06) brightness(0.95) !important;
   }
 
-  .hero-vignette {
-    background:
-      linear-gradient(180deg, rgba(10, 10, 10, 0.15) 0%, rgba(10, 10, 10, 0.55) 48%, rgba(10, 10, 10, 0.96) 86%, #0a0a0a 100%) !important;
+  .hero-vignette,
+  .hero-mouse-light {
+    display: none !important;
+  }
+
+  /* Stack the cover card above the clean typographic body */
+  .hero {
+    flex-direction: column;
+    justify-content: flex-start;
   }
 
   .hero-layout {
-    gap: 1.55rem;
-    padding-bottom: 4.5rem; /* clears bottom dock on Frame 0 */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.35rem;
+    padding-bottom: 0;
   }
 
   .hero-copy {
-    gap: 0.95rem;
+    gap: 0.72rem;
   }
 
   .hero-title {
-    font-size: clamp(2.45rem, 11.4vw, 3.25rem);
-    line-height: 0.99;
+    font-size: clamp(2.35rem, 11vw, 3rem);
+    line-height: 1.02;
     letter-spacing: -0.04em;
   }
 
+  .hero-title .line-mask:nth-child(2) .line-inner,
+  .hero-title .line-mask:nth-child(3) .line-inner {
+    font-size: 0.62em;
+    line-height: 1.18;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-title .line-mask:nth-child(2) {
+    margin-top: 0.32rem;
+  }
+
   .hero-serif-row em {
-    font-size: 1.1em;
-    color: rgba(237, 237, 237, 0.72);
+    font-size: 1.12em;
+    color: rgba(237, 237, 237, 0.78);
   }
 
   .hero-lead {
-    font-size: 0.95rem;
+    margin-top: 0.2rem;
+    font-size: 0.94rem;
     line-height: 1.56;
-    color: rgba(237, 237, 237, 0.72);
+    color: rgba(237, 237, 237, 0.68);
   }
 
+  /* Sleek rounded 3-stat surface strip */
+  .hero-telemetry {
+    margin-top: 0;
+    padding: 0.85rem 0.9rem;
+    border-top: none !important;
+    border: 1px solid var(--m-border);
+    border-radius: 18px;
+    background: var(--m-surface);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  .hero-telemetry .telemetry-item {
+    padding-inline: 0.5rem;
+    border-right: 1px solid var(--m-border);
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-telemetry .telemetry-item:first-child {
+    padding-left: 0.2rem;
+  }
+
+  .hero-telemetry .telemetry-item:last-child {
+    grid-column: span 1 !important;
+    border-right: none;
+    padding-right: 0.2rem;
+  }
+
+  .hero-telemetry .mono-tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    color: rgba(237, 237, 237, 0.5);
+  }
+
+  .telemetry-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Action row comfortably in bottom thumb zone */
   .hero-ctas {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.55rem;
-    margin-top: 0.35rem;
+    margin-top: 0.45rem;
   }
 
   .hero-ctas .btn-primary {
     grid-column: 1 / -1;
     min-height: 50px;
-    border-radius: 14px;
-    font-size: 0.92rem;
+    border-radius: 15px;
+    font-size: 0.94rem;
     font-weight: 600;
   }
 
   .hero-ctas .btn-ghost {
-    min-height: 44px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
+    min-height: 45px;
+    border-radius: 13px;
+    background: var(--m-surface);
     border: 1px solid var(--m-border);
-    font-size: 0.84rem;
-  }
-
-  .hero-telemetry {
-    margin-top: 0.25rem;
-    padding-top: 1.1rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.65rem !important;
-  }
-
-  .hero-telemetry .telemetry-item:last-child {
-    grid-column: span 1 !important;
-  }
-
-  .hero-telemetry .mono-tag {
-    font-size: 0.625rem;
-    letter-spacing: 0.04em;
-  }
-
-  .telemetry-val {
-    font-size: 0.95rem;
-    line-height: 1.2;
+    font-size: 0.85rem;
   }
 
   /* ==================== 4. CAPABILITIES CHIPS (HORIZONTAL SCROLL) ==================== */
