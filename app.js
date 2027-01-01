@@ -51,7 +51,7 @@
 
     setTimeout(() => {
       document.body.classList.add('shot-settled');
-    }, 1500);
+    }, 2800);
   }
 
   // ---------- Live IST Clock ----------

@@ -209,18 +209,38 @@ kbd {
 }
 
 /* ==================== CINEMA APERTURE IRIS REVEAL ==================== */
-/* One single effortless move: the entire composed hero unveils from the light shaft */
+/* Weighted 2.4s iris reveal — nothing else appears before the iris sweeps open */
 .cinema-curtain,
 .shutter-loader,
 .intro-veil {
   display: none !important;
 }
 
-/* Whole hero + header stay completely composed (no awkward staggered blank gaps) */
+/* Header & capabilities strip stay hidden until iris sweeps across */
 .site-header {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.9s ease 1.45s,
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.45s,
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+
+body.is-ready .site-header {
   opacity: 1;
   transform: translateY(0);
-  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.capabilities-band {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.95s ease 1.65s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 1.65s;
+}
+
+body.is-ready .capabilities-band {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero .line-inner,
@@ -243,27 +263,28 @@ kbd {
   display: none !important;
 }
 
-/* Single velvet iris wipe across the composed hero from the right light beam */
+/* Slow, weighted velvet iris wipe expanding smoothly from the right light beam */
 .hero {
   clip-path: circle(0% at 76% 38%);
-  transition: clip-path 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 2.4s cubic-bezier(0.45, 0, 0.15, 1);
   will-change: clip-path;
 }
 
 body.is-ready .hero {
-  clip-path: circle(145% at 76% 38%);
+  clip-path: circle(155% at 76% 38%);
 }
 
-/* Subtle depth settle on the architectural plate inside the iris */
+/* Slow, poised optical pull-back inside the iris */
 .hero-ambient-plate img {
-  transform: scale(1.06);
-  filter: brightness(0.92);
-  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.08);
+  filter: brightness(0.85);
+  transition: transform 2.8s cubic-bezier(0.22, 1, 0.36, 1), filter 2.2s ease;
   animation: none;
 }
 
 body.is-ready .hero-ambient-plate img {
   transform: scale(1);
+  filter: brightness(1);
 }
 
 /* Ongoing quiet atmospheric breath after reveal finishes */
