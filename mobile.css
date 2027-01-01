@@ -71,54 +71,67 @@
     display: none;
   }
 
-  /* ==================== 2. FLOATING BOTTOM THUMB DOCK ==================== */
+  /* ==================== 2. REFINED SLIM FLOATING BOTTOM DOCK ==================== */
   .mobile-dock {
     position: fixed;
     left: 50%;
-    bottom: calc(0.85rem + env(safe-area-inset-bottom));
+    bottom: calc(0.72rem + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     z-index: 160;
     display: flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.38rem;
+    gap: 0.12rem;
+    padding: 0.28rem 0.34rem;
     border-radius: 999px;
-    background: rgba(18, 18, 22, 0.88);
+    background: rgba(14, 14, 17, 0.92);
     backdrop-filter: blur(22px) saturate(140%);
     -webkit-backdrop-filter: blur(22px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .dock-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.16rem;
-    min-width: 60px;
-    padding: 0.42rem 0.65rem;
+    gap: 0.14rem;
+    min-width: 58px;
+    padding: 0.38rem 0.56rem;
     border-radius: 999px;
-    color: rgba(237, 237, 237, 0.56);
+    color: rgba(237, 237, 237, 0.52);
     font-family: var(--font-sans);
-    font-size: 0.625rem;
+    font-size: 0.62rem;
     font-weight: 500;
     letter-spacing: 0.01em;
-    transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    transition: color 0.22s ease, transform 0.15s ease;
   }
 
   .dock-item svg {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
   }
 
   .dock-item.active {
-    background: rgba(255, 255, 255, 0.12);
+    background: transparent;
     color: #ffffff;
   }
 
+  .dock-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
   .dock-item:active {
-    transform: scale(0.93);
+    transform: scale(0.92);
   }
 
   /* Hide old unused mobile drawer */
@@ -134,29 +147,57 @@
     background: #0a0a0a;
   }
 
-  /* Architectural light photo becomes its own crisp rounded cinema cover card at the top */
+  /* Custom centered Lav Sarkari mobile banner (desktop stays locked on hero-ambient.jpg) */
   .hero-ambient-plate {
     position: relative !important;
     inset: auto !important;
     width: calc(100% - 1.5rem);
-    height: 22svh;
-    min-height: 155px;
-    max-height: 184px;
-    margin: 0 auto 0.95rem;
+    height: auto;
+    aspect-ratio: 1200 / 720;
+    max-height: 226px;
+    margin: 0 auto 1.05rem;
     border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #0e0e10;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #0b0b0c;
     overflow: hidden;
     opacity: 1 !important;
     transform: none !important;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
   }
 
+  .hero-ambient-plate picture,
   .hero-ambient-plate img {
-    object-position: 72% 45%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     mask-image: none !important;
     -webkit-mask-image: none !important;
-    filter: contrast(1.06) brightness(0.95) !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  /* Hide duplicate "Lav Sarkari" line below the centered banner on mobile */
+  .hero-title .line-mask:first-child {
+    display: none;
+  }
+
+  .hero-title .line-mask:nth-child(2) .line-inner {
+    font-size: clamp(1.9rem, 8.8vw, 2.35rem);
+    line-height: 1.06;
+    font-weight: 400;
+  }
+
+  .hero-title .line-mask:nth-child(3) .line-inner {
+    font-size: clamp(1.75rem, 8vw, 2.15rem);
+    line-height: 1.1;
+    font-weight: 600;
+  }
+
+  .hero-title .line-mask:nth-child(2) {
+    margin-top: 0;
   }
 
   .hero-vignette,
