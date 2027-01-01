@@ -1219,19 +1219,24 @@
         };
         const liveRepos = rawRepos
           .filter((r) => !r.fork && r.name !== 'LavSarkari' && r.name !== 'Kairav')
-          .map((r) => ({
-            name: r.name,
-            description: r.description || 'No description provided yet — open on GitHub to inspect the source.',
-            url: r.html_url,
-            homepage: r.homepage || null,
-            stars: Number(r.stargazers_count) || 0,
-            forks: Number(r.forks_count) || 0,
-            language: r.language || 'Other',
-            languageColor: langColors[r.language] || '#8b949e',
-            pushedAt: r.pushed_at ? r.pushed_at.slice(0, 10) : '',
-            archived: Boolean(r.archived),
-            topics: Array.isArray(r.topics) ? r.topics : []
-          }));
+          .map((r) => {
+            const isBlood = r.name.toLowerCase() === 'bloodlight';
+            return {
+              name: r.name,
+              description: isBlood
+                ? 'A fast, open-source Spotlight alternative and keyboard command launcher for Windows 10/11 — built from scratch in Blood (2.2 MB binary, ~15 ms index, 55 KB tray daemon).'
+                : (r.description || 'No description provided yet — open on GitHub to inspect the source.'),
+              url: r.html_url,
+              homepage: r.homepage || null,
+              stars: Number(r.stargazers_count) || 0,
+              forks: Number(r.forks_count) || 0,
+              language: isBlood ? 'Blood' : (r.language || 'Other'),
+              languageColor: isBlood ? '#DC1F3A' : (langColors[r.language] || '#8b949e'),
+              pushedAt: r.pushed_at ? r.pushed_at.slice(0, 10) : '',
+              archived: Boolean(r.archived),
+              topics: Array.isArray(r.topics) ? r.topics : []
+            };
+          });
         if (liveRepos.length) {
           DATA.repos = liveRepos;
           DATA.stats.originalRepos = liveRepos.length;
