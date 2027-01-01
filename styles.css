@@ -282,7 +282,7 @@ kbd {
 
 .shutter-word-wrap {
   overflow: hidden;
-  padding-inline: 0.4rem;
+  padding: 0.35rem 1rem;
 }
 
 .shutter-word {
