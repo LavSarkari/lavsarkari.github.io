@@ -147,57 +147,42 @@
     background: #0a0a0a;
   }
 
-  /* Custom centered Lav Sarkari mobile banner (desktop stays locked on hero-ambient.jpg) */
+  /* Pure typographic mobile hero (no banner image) */
   .hero-ambient-plate {
-    position: relative !important;
-    inset: auto !important;
-    width: calc(100% - 1.5rem);
-    height: auto;
-    aspect-ratio: 1200 / 720;
-    max-height: 226px;
-    margin: 0 auto 1.05rem;
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: #0b0b0c;
-    overflow: hidden;
-    opacity: 1 !important;
-    transform: none !important;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    display: none !important;
   }
 
-  .hero-ambient-plate picture,
-  .hero-ambient-plate img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    mask-image: none !important;
-    -webkit-mask-image: none !important;
-    filter: none !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  /* Hide duplicate "Lav Sarkari" line below the centered banner on mobile */
   .hero-title .line-mask:first-child {
-    display: none;
+    display: block;
+  }
+
+  .hero-title .line-mask:first-child .line-inner {
+    font-size: clamp(2.85rem, 13.4vw, 3.6rem);
+    line-height: 0.96;
+    font-weight: 600;
+    letter-spacing: -0.045em;
   }
 
   .hero-title .line-mask:nth-child(2) .line-inner {
-    font-size: clamp(1.9rem, 8.8vw, 2.35rem);
-    line-height: 1.06;
+    font-size: clamp(1.95rem, 9vw, 2.45rem);
+    line-height: 1.08;
     font-weight: 400;
   }
 
   .hero-title .line-mask:nth-child(3) .line-inner {
-    font-size: clamp(1.75rem, 8vw, 2.15rem);
+    font-size: clamp(1.75rem, 8.2vw, 2.15rem);
     line-height: 1.1;
     font-weight: 600;
   }
 
   .hero-title .line-mask:nth-child(2) {
-    margin-top: 0;
+    margin-top: 0.4rem;
+  }
+
+  .hero-layout {
+    justify-content: flex-end;
+    gap: 1.4rem;
+    padding-top: 3rem;
   }
 
   .hero-vignette,
