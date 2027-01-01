@@ -34,24 +34,63 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Cinema Aperture Iris Reveal ----------
+  // ---------- Minimal Chessboard Diagonal Wave Loader ----------
   function initPreloader() {
+    const loader = $('#chessLoader');
+    const grid = $('#chessLoaderGrid');
     document.body.classList.remove('is-loading');
 
-    if (prefersReduced) {
+    if (!loader || !grid || prefersReduced) {
+      loader?.remove();
       document.body.classList.add('is-ready', 'shot-settled');
       return;
     }
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.add('is-ready');
-      });
+    const isMobile = window.innerWidth <= 760;
+    const cols = isMobile ? 5 : 8;
+    const rows = isMobile ? 8 : 5;
+    const frag = document.createDocumentFragment();
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const tile = document.createElement('span');
+        tile.className = `cl-tile ${(r + c) % 2 === 0 ? 'is-light' : ''}`;
+        // Diagonal wave from bottom-left (a1) to top-right (h8)
+        const diag = ((rows - 1 - r) + c) / ((rows - 1) + (cols - 1));
+        tile.style.setProperty('--d', `${Math.round(diag * 620)}ms`);
+        frag.appendChild(tile);
+      }
+    }
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+
+    const notationEl = $('#chessNotation');
+    const steps = [
+      { at: 120, text: '1. e4' },
+      { at: 380, text: '1. e4  e5' },
+      { at: 640, text: '1. e4  e5  ·  2. Nf3' }
+    ];
+    steps.forEach((s) => {
+      setTimeout(() => {
+        if (notationEl) notationEl.textContent = s.text;
+      }, s.at);
     });
 
+    requestAnimationFrame(() => {
+      loader.classList.add('is-armed');
+    });
+
+    // Hold briefly after Knight lands and notation locks, then sweep the board open
     setTimeout(() => {
+      loader.classList.add('is-clearing');
+      document.body.classList.add('is-ready');
+    }, 1020);
+
+    setTimeout(() => {
+      loader.classList.add('is-done');
+      loader.remove();
       document.body.classList.add('shot-settled');
-    }, 2800);
+    }, 2400);
   }
 
   // ---------- Live IST Clock ----------
