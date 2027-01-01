@@ -34,52 +34,26 @@
       .replace(/'/g, '&#39;');
   }
 
-  // ---------- Split-Shutter Horizon Decode Loader ----------
+  // ---------- Unified Cinematic Opening Sequence (Frame 0 = Poster) ----------
   function initPreloader() {
-    const loader = $('#introVeil');
-    const topWord = $('#shutterTop');
-    const bottomWord = $('#shutterBottom');
-    if (!loader || prefersReduced) {
-      loader?.remove();
-      document.body.classList.remove('is-loading');
-      document.body.classList.add('is-ready');
+    document.body.classList.remove('is-loading');
+
+    if (prefersReduced) {
+      document.body.classList.add('is-ready', 'shot-settled');
       return;
     }
 
-    document.body.classList.add('is-loading');
-
-    // Subtle crisp glyph decode animation
-    function scrambleTo(el, target, duration) {
-      if (!el) return;
-      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ01/._';
-      const start = performance.now();
-      function frame(now) {
-        const p = Math.min(1, (now - start) / duration);
-        const locked = Math.floor(p * target.length);
-        let out = '';
-        for (let i = 0; i < target.length; i++) {
-          if (i < locked || p >= 1) out += target[i];
-          else out += glyphs[Math.floor(Math.random() * glyphs.length)];
-        }
-        el.textContent = out;
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
+    // Double rAF ensures Frame 0 paints cleanly before triggering the synchronized opening timeline
     requestAnimationFrame(() => {
-      loader.classList.add('is-armed');
-      scrambleTo(topWord, 'LAV', 620);
-      scrambleTo(bottomWord, 'SARKARI', 760);
+      requestAnimationFrame(() => {
+        document.body.classList.add('is-ready');
+      });
     });
 
-    // Hold briefly once locked, then part the top & bottom shutters along the center hairline
+    // After the opening shot settles (~1.9s), hand off smoothly to the slow ambient drift
     setTimeout(() => {
-      loader.classList.add('is-open');
-      document.body.classList.remove('is-loading');
-      document.body.classList.add('is-ready');
-      setTimeout(() => loader.remove(), 920);
-    }, 1020);
+      document.body.classList.add('shot-settled');
+    }, 1950);
   }
 
   // ---------- Live IST Clock ----------

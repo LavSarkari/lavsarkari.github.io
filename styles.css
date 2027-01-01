@@ -208,117 +208,102 @@ kbd {
   100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
 }
 
-/* ==================== SPLIT-SHUTTER HORIZON DECODE LOADER ==================== */
-.cinema-curtain { display: none !important; }
-
-.shutter-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 280;
-  pointer-events: all;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* ==================== UNIFIED CINEMATIC OPENING SHOT (FRAME 0 = POSTER) ==================== */
+/* No fake loading screen: background plate, nav, typography, rule & metrics share one master clock */
+.cinema-curtain,
+.shutter-loader,
+.intro-veil {
+  display: none !important;
 }
 
-.shutter-loader.is-open {
-  pointer-events: none;
+/* 1. Architectural light plate: slow sealed camera pull-back (1.09 -> 1.00) */
+.hero-ambient-plate img {
+  transform: scale(1.09);
+  filter: brightness(0.42);
+  transition:
+    transform 1.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
 }
 
-.shutter-half {
+body.is-ready .hero-ambient-plate img {
+  transform: scale(1);
+  filter: brightness(1);
+}
+
+/* 2. Header settles down cleanly in sync with the hero beats */
+.site-header {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.7s ease 0.86s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.86s,
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+
+body.is-ready .site-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. Hero masked headline beats — locked to 160ms rhythm */
+.hero .line-inner {
+  transform: translateY(112%);
+  opacity: 0;
+  transition:
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s ease;
+}
+
+body.is-ready .hero .line-mask:nth-child(1) .line-inner { transition-delay: 0.16s; }
+body.is-ready .hero .line-mask:nth-child(2) .line-inner { transition-delay: 0.32s; }
+body.is-ready .hero .line-mask:nth-child(3) .line-inner { transition-delay: 0.48s; }
+
+/* 4. Lead copy & CTA row arrive softly on the downbeat */
+.hero-lead.reveal-hero {
+  transition: opacity 0.8s ease 0.72s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.72s;
+}
+
+.hero-ctas.reveal-hero {
+  transition: opacity 0.8s ease 0.84s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.84s;
+}
+
+/* 5. Bottom hairline draws left-to-right, then metrics land */
+.hero-telemetry {
   position: relative;
-  flex: 1;
-  width: 100%;
-  background: #050505;
-  overflow: hidden;
-  will-change: transform;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  border-top: none !important;
 }
 
-.shutter-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 14px;
-}
-
-.shutter-bottom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 14px;
-}
-
-.shutter-loader.is-open .shutter-top {
-  transform: translateY(-102%);
-}
-
-.shutter-loader.is-open .shutter-bottom {
-  transform: translateY(102%);
-}
-
-.shutter-line {
+.hero-telemetry::before {
+  content: "";
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(245, 245, 247, 0.82);
+  background: var(--line);
   transform: scaleX(0);
-  transform-origin: center center;
-  z-index: 2;
-  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  will-change: transform, opacity;
+  transform-origin: left center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.92s;
 }
 
-.shutter-loader.is-armed .shutter-line {
+body.is-ready .hero-telemetry::before {
   transform: scaleX(1);
 }
 
-.shutter-loader.is-open .shutter-line {
-  opacity: 0;
-  transform: scaleX(1.02);
+.hero-telemetry.reveal-hero {
+  transition: opacity 0.75s ease 1.04s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.04s;
 }
 
-.shutter-word-wrap {
-  overflow: hidden;
-  padding: 0.35rem 1rem;
+/* Subtle ongoing breath only after opening shot settles */
+@keyframes heroCalmDrift {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.035) translate3d(-0.8%, 0.6%, 0); }
 }
 
-.shutter-word {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.4rem, 7vw, 5.2rem);
-  line-height: 0.96;
-  letter-spacing: 0.18em;
-  text-indent: 0.18em;
-  color: #f5f5f7;
-  font-variant-numeric: tabular-nums;
-  will-change: transform, opacity;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
-}
-
-.top-word-wrap .shutter-word {
-  transform: translateY(115%);
-  opacity: 0;
-}
-
-.bottom-word-wrap .shutter-word {
-  transform: translateY(-115%);
-  opacity: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-indent: 0.08em;
-  color: rgba(245, 245, 247, 0.88);
-}
-
-.shutter-loader.is-armed .top-word-wrap .shutter-word,
-.shutter-loader.is-armed .bottom-word-wrap .shutter-word {
-  transform: translateY(0%);
-  opacity: 1;
+body.shot-settled .hero-ambient-plate img {
+  animation: heroCalmDrift 24s ease-in-out infinite;
 }
 
 /* ==================== SCROLL PROGRESS ==================== */
