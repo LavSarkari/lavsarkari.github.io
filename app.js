@@ -331,14 +331,14 @@
     onScroll();
   }
 
-  // ---------- Scroll-Synced Mini Chess Game (Ruy Lopez Opening) ----------
+  // ---------- Full-Screen Background Scroll-Synced Chess Game (Ruy Lopez) ----------
   const chessTimeline = [
-    { at: 0, label: 'Start', moves: [] },
-    { at: 14, label: '1. e4', moves: [['wP4', 4, 4]] },
-    { at: 32, label: '1... e5', moves: [['bP4', 4, 3]] },
-    { at: 50, label: '2. Nf3', moves: [['wN2', 5, 5]] },
-    { at: 68, label: '2... Nc6', moves: [['bN1', 2, 2]] },
-    { at: 84, label: '3. Bb5', moves: [['wB2', 1, 3]] }
+    { at: 0,  moves: [] },
+    { at: 14, moves: [['wP4', 4, 4]] }, // 1. e4
+    { at: 32, moves: [['bP4', 4, 3]] }, // 1... e5
+    { at: 50, moves: [['wN2', 5, 5]] }, // 2. Nf3
+    { at: 68, moves: [['bN1', 2, 2]] }, // 2... Nc6
+    { at: 84, moves: [['wB2', 1, 3]] }  // 3. Bb5
   ];
 
   const initialPieces = [
@@ -354,41 +354,48 @@
     { id: 'bP0', glyph: '♟', side: 'b', c: 0, r: 1 }
   ];
 
-  let mghReady = false;
+  let bgcReady = false;
   let lastMoveStep = -1;
 
   function initMiniChess() {
-    const board = $('#mghBoard');
-    if (!board || mghReady) return;
-    mghReady = true;
+    const board = $('#bgChessBoard');
+    if (!board || bgcReady) return;
+    bgcReady = true;
 
     const frag = document.createDocumentFragment();
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
         const sq = document.createElement('span');
-        sq.className = `mgh-sq ${(r + c) % 2 === 0 ? 'light' : ''}`;
+        sq.className = `bgc-sq ${(r + c) % 2 === 0 ? 'light' : ''}`;
         sq.dataset.pos = `${c},${r}`;
         frag.appendChild(sq);
       }
     }
     initialPieces.forEach((p) => {
       const el = document.createElement('span');
-      el.className = `mgh-piece ${p.side}`;
-      el.id = `mgh-${p.id}`;
+      el.className = `bgc-piece ${p.side}`;
+      el.id = `bgc-${p.id}`;
       el.textContent = p.glyph;
-      el.style.transform = `translate3d(${p.c * 12}px, ${p.r * 12}px, 0)`;
+      el.style.transform = `translate3d(${p.c * 100}%, ${p.r * 100}%, 0)`;
       frag.appendChild(el);
     });
     board.appendChild(frag);
   }
 
   function updateMiniChess(pct) {
-    const hud = $('#miniGameHud');
-    const moveLabel = $('#mghMove');
-    if (!hud || window.innerWidth <= 1320) return;
+    const wrap = $('#bgChess');
+    const board = $('#bgChessBoard');
+    if (!wrap || !board || prefersReduced) return;
     initMiniChess();
 
-    hud.classList.toggle('show', window.scrollY > window.innerHeight * 0.35);
+    // Only fade in smoothly after scrolling past the hero photo
+    const visible = window.scrollY > window.innerHeight * 0.6;
+    wrap.classList.toggle('show', visible);
+
+    // Subtle parallax tilt/drift on the giant background board
+    const shiftY = (pct - 50) * -0.45;
+    const rot = -6 + (pct * 0.08);
+    board.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
 
     let step = 0;
     for (let i = 0; i < chessTimeline.length; i++) {
@@ -397,7 +404,6 @@
     if (step === lastMoveStep) return;
     lastMoveStep = step;
 
-    // Reset positions to initial, then replay moves up to current step
     const pos = {};
     initialPieces.forEach((p) => { pos[p.id] = [p.c, p.r]; });
     let lastSq = null;
@@ -409,16 +415,15 @@
     }
 
     Object.entries(pos).forEach(([id, [c, r]]) => {
-      const el = $(`#mgh-${id}`);
-      if (el) el.style.transform = `translate3d(${c * 12}px, ${r * 12}px, 0)`;
+      const el = $(`#bgc-${id}`);
+      if (el) el.style.transform = `translate3d(${c * 100}%, ${r * 100}%, 0)`;
     });
 
-    $$('.mgh-sq.last').forEach((sq) => sq.classList.remove('last'));
+    $$('.bgc-sq.last').forEach((sq) => sq.classList.remove('last'));
     if (lastSq) {
-      const target = $(`.mgh-sq[data-pos="${lastSq}"]`);
+      const target = $(`.bgc-sq[data-pos="${lastSq}"]`);
       if (target) target.classList.add('last');
     }
-    if (moveLabel) moveLabel.textContent = chessTimeline[step].label;
   }
 
   // ---------- Animated Count-Up Stats ----------
