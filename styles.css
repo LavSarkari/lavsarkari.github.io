@@ -3853,8 +3853,13 @@ a, button, input, select, textarea, [role="button"] {
   line-height: 1;
   user-select: none;
   pointer-events: none;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.bgc-piece.is-captured {
+  opacity: 0 !important;
+  pointer-events: none;
 }
 
 .bgc-piece.w {

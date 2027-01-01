@@ -331,27 +331,62 @@
     onScroll();
   }
 
-  // ---------- Full-Screen Background Scroll-Synced Chess Game (Ruy Lopez) ----------
-  const chessTimeline = [
-    { at: 0,  moves: [] },
-    { at: 14, moves: [['wP4', 4, 4]] }, // 1. e4
-    { at: 32, moves: [['bP4', 4, 3]] }, // 1... e5
-    { at: 50, moves: [['wN2', 5, 5]] }, // 2. Nf3
-    { at: 68, moves: [['bN1', 2, 2]] }, // 2... Nc6
-    { at: 84, moves: [['wB2', 1, 3]] }  // 3. Bb5
+  // ---------- Full 32-Piece Background Scroll-Synced Tense Chess Match ----------
+  // Inspired by a sharp Italian / Fried Liver middlegame attack with real captures
+  const initialPieces = [
+    // Black back rank (r=0)
+    { id: 'bR1', glyph: '♜', side: 'b', c: 0, r: 0 },
+    { id: 'bN1', glyph: '♞', side: 'b', c: 1, r: 0 },
+    { id: 'bB1', glyph: '♝', side: 'b', c: 2, r: 0 },
+    { id: 'bQ',  glyph: '♛', side: 'b', c: 3, r: 0 },
+    { id: 'bK',  glyph: '♚', side: 'b', c: 4, r: 0 },
+    { id: 'bB2', glyph: '♝', side: 'b', c: 5, r: 0 },
+    { id: 'bN2', glyph: '♞', side: 'b', c: 6, r: 0 },
+    { id: 'bR2', glyph: '♜', side: 'b', c: 7, r: 0 },
+    // Black pawns (r=1)
+    { id: 'bP0', glyph: '♟', side: 'b', c: 0, r: 1 },
+    { id: 'bP1', glyph: '♟', side: 'b', c: 1, r: 1 },
+    { id: 'bP2', glyph: '♟', side: 'b', c: 2, r: 1 },
+    { id: 'bP3', glyph: '♟', side: 'b', c: 3, r: 1 },
+    { id: 'bP4', glyph: '♟', side: 'b', c: 4, r: 1 },
+    { id: 'bP5', glyph: '♟', side: 'b', c: 5, r: 1 },
+    { id: 'bP6', glyph: '♟', side: 'b', c: 6, r: 1 },
+    { id: 'bP7', glyph: '♟', side: 'b', c: 7, r: 1 },
+    // White pawns (r=6)
+    { id: 'wP0', glyph: '♟', side: 'w', c: 0, r: 6 },
+    { id: 'wP1', glyph: '♟', side: 'w', c: 1, r: 6 },
+    { id: 'wP2', glyph: '♟', side: 'w', c: 2, r: 6 },
+    { id: 'wP3', glyph: '♟', side: 'w', c: 3, r: 6 },
+    { id: 'wP4', glyph: '♟', side: 'w', c: 4, r: 6 },
+    { id: 'wP5', glyph: '♟', side: 'w', c: 5, r: 6 },
+    { id: 'wP6', glyph: '♟', side: 'w', c: 6, r: 6 },
+    { id: 'wP7', glyph: '♟', side: 'w', c: 7, r: 6 },
+    // White back rank (r=7)
+    { id: 'wR1', glyph: '♜', side: 'w', c: 0, r: 7 },
+    { id: 'wN1', glyph: '♞', side: 'w', c: 1, r: 7 },
+    { id: 'wB1', glyph: '♝', side: 'w', c: 2, r: 7 },
+    { id: 'wQ',  glyph: '♛', side: 'w', c: 3, r: 7 },
+    { id: 'wK',  glyph: '♚', side: 'w', c: 4, r: 7 },
+    { id: 'wB2', glyph: '♝', side: 'w', c: 5, r: 7 },
+    { id: 'wN2', glyph: '♞', side: 'w', c: 6, r: 7 },
+    { id: 'wR2', glyph: '♜', side: 'w', c: 7, r: 7 }
   ];
 
-  const initialPieces = [
-    { id: 'wP4', glyph: '♟', side: 'w', c: 4, r: 6 },
-    { id: 'wN2', glyph: '♞', side: 'w', c: 6, r: 7 },
-    { id: 'wB2', glyph: '♝', side: 'w', c: 5, r: 7 },
-    { id: 'wK',  glyph: '♚', side: 'w', c: 4, r: 7 },
-    { id: 'wP3', glyph: '♟', side: 'w', c: 3, r: 6 },
-    { id: 'bP4', glyph: '♟', side: 'b', c: 4, r: 1 },
-    { id: 'bN1', glyph: '♞', side: 'b', c: 1, r: 0 },
-    { id: 'bK',  glyph: '♚', side: 'b', c: 4, r: 0 },
-    { id: 'bP3', glyph: '♟', side: 'b', c: 3, r: 1 },
-    { id: 'bP0', glyph: '♟', side: 'b', c: 0, r: 1 }
+  // Each step can move one or more pieces and optionally capture piece IDs
+  const chessTimeline = [
+    { at: 0,  moves: [], captures: [] },
+    { at: 10, moves: [['wP4', 4, 4]], captures: [] },                          // 1. e4
+    { at: 18, moves: [['bP4', 4, 3]], captures: [] },                          // 1... e5
+    { at: 26, moves: [['wN2', 5, 5]], captures: [] },                          // 2. Nf3
+    { at: 34, moves: [['bN1', 2, 2]], captures: [] },                          // 2... Nc6
+    { at: 42, moves: [['wB2', 2, 4]], captures: [] },                          // 3. Bc4
+    { at: 50, moves: [['bN2', 5, 2]], captures: [] },                          // 3... Nf6
+    { at: 58, moves: [['wN2', 6, 3]], captures: [] },                          // 4. Ng5 (tension on f7!)
+    { at: 66, moves: [['bP3', 3, 3]], captures: [] },                          // 4... d5
+    { at: 74, moves: [['wP4', 3, 3]], captures: ['bP3'] },                     // 5. exd5
+    { at: 82, moves: [['bN1', 0, 3]], captures: [] },                          // 5... Na5
+    { at: 89, moves: [['wB2', 1, 3], ['wQ', 5, 5]], captures: [] },            // 6. Bb5+ / pressure
+    { at: 95, moves: [['bB1', 3, 1], ['wN2', 5, 1]], captures: ['bP5'] }       // 6... Bd7, Nxf7 tension climax
   ];
 
   let bgcReady = false;
@@ -388,11 +423,9 @@
     if (!wrap || !board || prefersReduced) return;
     initMiniChess();
 
-    // Only fade in smoothly after scrolling past the hero photo
     const visible = window.scrollY > window.innerHeight * 0.6;
     wrap.classList.toggle('show', visible);
 
-    // Subtle parallax tilt/drift on the giant background board
     const shiftY = (pct - 50) * -0.45;
     const rot = -6 + (pct * 0.08);
     board.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
@@ -405,9 +438,11 @@
     lastMoveStep = step;
 
     const pos = {};
+    const captured = new Set();
     initialPieces.forEach((p) => { pos[p.id] = [p.c, p.r]; });
     let lastSq = null;
     for (let i = 0; i <= step; i++) {
+      chessTimeline[i].captures.forEach((id) => captured.add(id));
       chessTimeline[i].moves.forEach(([id, c, r]) => {
         pos[id] = [c, r];
         lastSq = `${c},${r}`;
@@ -416,7 +451,9 @@
 
     Object.entries(pos).forEach(([id, [c, r]]) => {
       const el = $(`#bgc-${id}`);
-      if (el) el.style.transform = `translate3d(${c * 100}%, ${r * 100}%, 0)`;
+      if (!el) return;
+      el.style.transform = `translate3d(${c * 100}%, ${r * 100}%, 0)`;
+      el.classList.toggle('is-captured', captured.has(id));
     });
 
     $$('.bgc-sq.last').forEach((sq) => sq.classList.remove('last'));
